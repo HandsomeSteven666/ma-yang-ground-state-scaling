@@ -1,0 +1,3778 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,longtable,array}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{inkblue}{HTML}{183B59}
+\hypersetup{colorlinks=true,linkcolor=inkblue,urlcolor=inkblue}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Ma--Yang scaling limit}
+\fancyhead[R]{\small Scaling and coupling endpoints}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\setcounter{tocdepth}{1}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Ma-\/-Yang Ground-State Energy Scaling},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Ma-\/-Yang Ground-State Energy Scaling}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{Scaling limit and both coupling endpoints}
+\author{}
+\date{29 November 2026 - Revision 4}
+
+\begin{document}
+\maketitle
+
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Theorem, scope, and proof
+dependencies}\label{theorem-scope-and-proof-dependencies}
+
+This revision proves the scaling and endpoint assertions in Ma and Yang
+{[}1, equations (7)--(14){]} for the physical contact-form Hamiltonian.
+The analytic spectral reduction isolated as Hypothesis H in revision 3
+is proved in Appendix F. The sharp attractive lower bound and its
+endpoint coefficient therefore no longer depend on that unproved
+hypothesis. Appendix G supplies independent direct certificates for
+every one-minority population and for the balanced four-particle
+population.
+
+Consider spin one-half fermions with
+
+\[
+H_{N,g}=\sum_{i=1}^N\left(-\frac12\partial_{x_i}^2+\frac{x_i^2}{2}\right)
+       +g\sum_{i<j}\delta(x_i-x_j).
+\]
+
+Let \(E_{N,J}(g)\) be the lowest energy with total spin \(J\). For every
+admissible sequence \(J_N/N\to b\in[0,1/2]\) and every fixed
+\(t\in\mathbb R\),
+
+\[
+\lim_{N\to\infty}\frac{E_{N,J_N}(t\sqrt N)}{N^2}=f_b(t).
+\]
+
+The limit is independent of the sequence and has the variational formula
+(1.2). Its exact values and coupling endpoints are
+
+\[
+f_b(0)=\frac14+b^2,\qquad
+f_{1/2}(t)=\frac12,\qquad
+\lim_{t\to+\infty}f_b(t)=\frac12,
+\]
+
+\[
+0\le f_b(-a)+\frac{a^2}{4}\left(\frac12-b\right)\le C
+\qquad(a\ge1),
+\]
+
+with an absolute constant \(C\) independent of \(a\) and \(b\). In
+particular,
+
+\[
+\lim_{a\to\infty}\frac{f_b(-a)}{a^2}
+=-\frac14\left(\frac12-b\right)
+\]
+
+uniformly for \(b\in[0,1/2]\).
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Assertion
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Proof location and dependence
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Scaling limit, thermodynamic energy, and variational trap formula & Main
+proof, Sections 1--9; elementary stability only \\
+Free and fully polarized values & Main proof, Section 10 \\
+Strong-repulsion endpoint & Fixed-cell hard-core limit and
+occupation-tail argument \\
+Sharp all-population contact bound & Physical support theorem in
+Appendix F and finite-group projection \\
+Strong-attraction endpoint with a uniform bounded remainder & Sharp
+lower bound and disjoint-dimer upper bound \\
+Direct one-minority and four-particle checks & Appendix G; independent
+of the spectral argument \\
+Equivalence of the endpoint family and the sharp contact bound &
+Appendix E; independent replication and scaling argument \\
+\end{longtable}
+
+The thermodynamic construction and trap localization use only the
+nonsharp stability estimate in Appendix A. Appendix B identifies
+population minima with the required total-spin minima. The spectral
+input imported from Heckman--Opdam {[}4{]} is their invariant positive
+isometry and residual-space classification, together with the algebraic
+propagation representation. Appendix F proves closed physical
+generators, compatibility with the contact-form Hamiltonian, spherical
+cyclicity on bounded energy bands, closed central intertwining, and the
+actual physical fiber realization. No nonsymmetric completeness
+assertion is taken as an additional hypothesis.
+
+The target is the scaling and endpoint content of the two original
+conjectures. The specific finite-particle remainder range discussed in
+{[}1, equation (6){]}, derivative-limit assertions such as {[}1,
+equation (15){]}, and the Thomas--Fermi slope calculation are not part
+of the theorem stated here. The manuscript makes no novelty or
+formal-verification claim.
+
+\section{Proof of the scaling-limit
+theorem}\label{proof-of-the-scaling-limit-theorem}
+
+\subsection{1. Model and statement}\label{model-and-statement}
+
+For nonnegative integers \(n_+,n_-\), let \(N=n_++n_-\) and consider
+functions antisymmetric separately in the two species. Write
+
+\[
+H_{n_+,n_-}(g)=\frac12\sum_{i=1}^{N}(-\partial_{x_i}^2+x_i^2)+gD,
+\qquad
+D=\sum_{i=1}^{n_+}\sum_{j=1}^{n_-}\delta(x_i-y_j).
+\]
+
+The contact term between particles of the same species is zero. Delta
+interactions are defined by their trace quadratic forms. Finite-particle
+trace inequalities imply that these forms are infinitesimally form
+bounded relative to the kinetic form, hence define closed semibounded
+forms for every real \(g\). Denote the ground energy by
+\(E_{n_+,n_-}(g)\).
+
+\textbf{Theorem.} Fix \(t\in\mathbb R\) and suppose
+\(n_{\sigma,N}/N \to  p_{\sigma}\), with \(p_++p_-=1\). Then
+
+\[
+\lim_{N\to\infty}\frac{E_{n_{+,N},n_{-,N}}(t\sqrt N)}{N^2}
+=F_t(p_+,p_-),
+\tag{1.1}
+\]
+
+where
+
+\[
+F_t(p_+,p_-)=\inf_{\substack{r_\sigma\geq0\\\int_{\mathbb R}r_\sigma=p_\sigma}}
+\int_{\mathbb R}\left[e_t(r_+(y),r_-(y))+\frac{y^2}{2}(r_+(y)+r_-(y))\right]dy.
+\tag{1.2}
+\]
+
+The admissible profiles have finite cubic integral and second moment.
+The homogeneous energy density \(e_t\) is defined and proved to be the
+canonical thermodynamic energy density below. Formula (1.2) is therefore
+a conclusion, not an assumption of local density approximation.
+
+For total spin \(J\), the Lieb--Mattis ordering identifies \(E_J\) with
+the minimum in \(S_z=J\), whose species numbers are \(N/2+J\) and
+\(N/2-J\). Thus (1.1) proves the scaling-limit existence assertion with
+\(p_+=1/2+b\), \(p_-=1/2-b\). One may use the established spin-ordering
+theorem for this identification. Appendix B also explains it using
+positivity of the fixed-population ground state. The two-population
+limit theorem itself does not use spin ordering.
+
+\subsection{2. Elementary stability and finite-box
+estimates}\label{elementary-stability-and-finite-box-estimates}
+
+Let \(T\) denote the kinetic energy, and \(m=\min(n_+,n_-)\). On the
+full line or a Dirichlet interval, the elementary stability lemma is
+
+\[
+T-aD\geq(1-\theta)T-\frac{18a^2m}{\theta},
+\qquad a\geq0,\quad 0<\theta<1.
+\tag{2.1}
+\]
+
+It is valid as a quadratic-form inequality for arbitrary correlated
+states. Its proof fixes the minority positions, brackets the majority
+one-body operator into cells containing one impurity each, bounds its at
+most one negative eigenvalue per cell by \(-2a^2/\alpha-a/d\), and uses
+the minority Hardy inequality
+
+\[
+T_-\geq\frac14\left\langle\sum_{i<j}(y_i-y_j)^{-2}\right\rangle.
+\]
+
+The resulting inverse-gap term is absorbed by
+
+\[
+\frac{\beta}{4s^2}-\frac{4a}{s}\geq-\frac{16a^2}{\beta}.
+\]
+
+Taking \(\alpha=\beta=\theta\) yields (2.1). The full derivation is
+given in Appendix A. Dirichlet intervals inherit (2.1) by zero
+extension. No Bethe ansatz, thermodynamic limit, or classical stability
+of an attractive potential is being assumed.
+
+Let \(B_t(n_+,n_-;L)\) be the homogeneous ground energy in an interval
+of length \(L\) with Dirichlet boundary conditions. Let \(c=\pi^2/6\)
+and \(t_-=\max(-t,0)\). The free Dirichlet eigenvalues give
+
+\[
+B_t(n_+,n_-;L)\geq
+(1-\theta)\frac{c}{L^2}(n_+^3+n_-^3)-\frac{18t_-^2}{\theta}\min(n_+,n_-).
+\tag{2.2}
+\]
+
+There is also an upper bound independent of \(t\): the determinant of
+the first \(N\) spinless Dirichlet eigenfunctions is an admissible
+spatial state in every population sector and vanishes on every collision
+hyperplane. Hence
+
+\[
+B_t(n_+,n_-;L)\leq\frac{\pi^2}{2L^2}\sum_{k=1}^{N}k^2.
+\tag{2.3}
+\]
+
+For \(N=0\) set the energy to zero.
+
+For disjoint adjacent intervals, extending Dirichlet states by zero and
+taking their fermionic product gives the exact subadditivity inequality
+
+\[
+B_t(n+n';L+L')\leq B_t(n;L)+B_t(n';L').
+\tag{2.4}
+\]
+
+Cross-cell delta interactions vanish. These statements also apply to
+approximate minimizers if an attained minimum is not used.
+
+\subsection{3. Define the cell envelope before asserting a thermodynamic
+limit}\label{define-the-cell-envelope-before-asserting-a-thermodynamic-limit}
+
+For \(r=(r_+,r_-) \in [0,\infty)^2\), define
+
+\[
+e_t(r)=\inf\left\{\sum_{j=1}^{k}\lambda_j\frac{B_t(n^j;L_j)}{L_j}:
+\lambda_j\geq0,\quad\sum_j\lambda_j=1,\quad
+\sum_j\lambda_j\frac{n^j}{L_j}=r\right\}.
+\tag{3.1}
+\]
+
+Only finite mixtures are used. Lengths are arbitrary positive real
+numbers; particle counts are nonnegative integer vectors. Any
+nonnegative density is representable, for instance by mixing
+pure-species cells. Thus the infimum is over a nonempty set. The
+function is convex directly by concatenating mixtures.
+
+Jensen's inequality applied to (2.2), together with
+
+\[
+\sum_j\lambda_j\min(r^j_+,r^j_-)\leq\min(r_+,r_-),
+\]
+
+gives
+
+\[
+e_t(r)\geq(1-\theta)c(r_+^3+r_-^3)
+-\frac{18t_-^2}{\theta}\min(r_+,r_-).
+\tag{3.2}
+\]
+
+Pure-species cells at density \(r_++r_-\), taken large, give
+
+\[
+e_t(r)\leq c(r_++r_-)^3.
+\tag{3.3}
+\]
+
+Indeed the free single-species Dirichlet energy per length approaches
+\(c \rho^3\); mixing its two species with weights
+\(r_{\sigma}/(r_++r_-)\) has exactly the required density vector.
+Consequently \(e_t\) is finite everywhere and continuous in the positive
+quadrant by elementary convex analysis.
+
+On the axes,
+
+\[
+e_t(r,0)=e_t(0,r)=cr^3.
+\tag{3.4}
+\]
+
+To see continuity at an axis, use (3.2) with
+\(\theta=\sqrt{\min(r_+,r_-)}\) when that minimum is small, and use
+(3.3) above. Both bounds tend to the same value as one density tends to
+zero with the other fixed. At the origin the same estimates apply, or
+take \(\theta=1/2\). This continuity is uniform for \(t\) in a compact
+interval and densities in a bounded set.
+
+For each fixed density, \(e_t(r)\) is concave in \(t\): express each
+finite-box ground energy as an infimum of affine quadratic-form
+expectations, and then take the infimum over mixtures. It is finite by
+(3.2)--(3.3), so it is continuous in \(t\). Concavity and the locally
+uniform bounds make this continuity locally uniform in interior density
+variables. Together with the axis estimates, \(e_t(r)\) is jointly
+continuous on \(\mathbb R\times[0,\infty)^2\). It has cubic growth above
+and a uniform cubic-minus-linear lower bound on compact coupling
+intervals.
+
+A crucial exact inequality, immediate from the one-element mixture in
+(3.1), is
+
+\[
+B_t(n;L)\geq L e_t(n/L).
+\tag{3.5}
+\]
+
+This inequality already suffices for the trap lower bound. No
+finite-size convergence rate or Neumann boundary comparison is required.
+
+\subsection{4. The cell envelope equals the canonical thermodynamic
+limit}\label{the-cell-envelope-equals-the-canonical-thermodynamic-limit}
+
+We prove that for every sequence \(L \to  \infty\) and integer vectors
+\(n(L)/L \to  r\),
+
+\[
+\frac{B_t(n(L);L)}{L}\longrightarrow e_t(r).
+\tag{4.1}
+\]
+
+The lower bound follows from (3.5) and continuity.
+
+Suppose first that both components of \(r\) are positive. Fix
+\(\delta \in (0,1)\) and choose a finite mixture in (3.1) with mean
+\((1-\delta)r\) and energy at most \(e_t((1-\delta)r)+\delta\). For each
+of its cells use
+
+\[
+k_j(L)=\left\lfloor\frac{(1-\delta)L\lambda_j}{L_j}\right\rfloor
+\]
+
+copies. The occupied total length is \((1-\delta)L+O(1)\); the particle
+vector used is \((1-\delta)^2rL+O(1)\). Since \(n(L)/L \to  r\), the
+leftover vector is nonnegative for all sufficiently large \(L\). It
+equals \((2\delta-\delta^2)rL+o(L)\), and the available leftover
+interval has length \(\delta L+O(1)\).
+
+Place exactly these leftover particles into this spare interval, using
+(2.3). Their density is bounded for fixed \(\delta\), and, after
+\(L \to  \infty\), remains bounded independently of sufficiently small
+\(\delta\). Consequently the spare energy divided by \(L\) is
+\(O(\delta)\) with a constant depending on \(r\) but not on small
+\(\delta\) or on \(t\). Subadditivity gives
+
+\[
+\limsup_{L\to\infty}\frac{B_t(n(L);L)}{L}
+\leq(1-\delta)\big[e_t((1-\delta)r)+\delta\big]+O(\delta).
+\]
+
+Send \(\delta \to  0\) and use continuity.
+
+If one limiting species density is zero, (2.3) gives the matching upper
+bound \(c(r_++r_-)^3\), equal to (3.4); (3.5) gives the lower bound. The
+same argument includes \(r=0\). This completes (4.1), including all
+canonical rounding issues and all real couplings.
+
+\subsection{5. Exact conversion of the Ma--Yang scaling to a slow
+trap}\label{exact-conversion-of-the-mayang-scaling-to-a-slow-trap}
+
+Put \(z_i=\sqrt{N}x_i\). The corresponding unitary dilation gives
+exactly
+
+\[
+\frac1N U H_{n_+,n_-}(t\sqrt N)U^{-1}
+=K_N(t):=T_z+tD_z+\sum_{i=1}^{N}\frac{z_i^2}{2N^2}.
+\tag{5.1}
+\]
+
+Therefore the quantity in (1.1) is
+\(N^{-1}\inf\operatorname{spec}K_N(t)\). The new coupling is fixed; the
+trap changes on length \(N\); the density is of order one.
+
+\subsection{6. Trap upper bound}\label{trap-upper-bound}
+
+Take a bounded, compactly supported step profile \(r\) with the required
+masses. Subdivide its support into finitely many disjoint intervals in
+the macroscopic coordinate \(y=z/N\). In each physical interval of
+length \(N \ell_j\), put integer species counts whose total over cells
+is exactly \(n_{\sigma,N}\) and whose local densities converge to the
+prescribed step values. Such counts are obtained by rounding and placing
+the \(o(N)\) correction into cells containing a positive limiting amount
+of that species. If a limiting species mass is zero but its finite-N
+count is nonzero, put its \(o(N)\) particles into any designated
+positive-length cell; the zero-density case of (4.1) covers that cell.
+
+Use a product of homogeneous Dirichlet cell ground states and extend
+each factor by zero. Antisymmetrization over disjoint spatial supports
+preserves the sum of the cell energies; cross-cell contact interactions
+are zero. Replace the trap in each cell by its supremum. The canonical
+limit (4.1) then gives the corresponding upper Darboux sum of (1.2).
+
+Refine the macroscopic partition. Bounded compactly supported step
+profiles suffice to approximate the infimum. For an admissible profile,
+first truncate to a bounded interval and cap each component. Choose a
+fixed bounded nonnegative compactly supported function \(\phi\) of
+integral one, and add to each component its lost mass times \(\phi\).
+The resulting profiles have exactly the prescribed masses and converge
+to the original profile as the cutoffs are removed. Bounds (3.2)--(3.3),
+with a fixed parameter in (3.2), bound the absolute local energy by a
+constant times the cubic and linear densities. The approximating
+densities are dominated by the original density plus \((p_++p_-)\phi\);
+the potential terms are dominated by the original second-moment density
+plus a compactly supported integrable function. Dominated convergence
+and continuity of \(e_t\) give convergence of the full energy. Now
+replace each bounded profile by its componentwise averages on a finite
+interval partition. Both masses are preserved exactly; Jensen's
+inequality bounds its local energy from above by the original local
+energy, and the potential oscillation on each cell vanishes with the
+mesh. Take the particle-number limit for each fixed partition, then
+remove these approximations. This proves (6.1).
+
+\[
+\limsup_{N\to\infty}\frac{\inf\operatorname{spec}K_N(t)}N\leq F_t(p).
+\tag{6.1}
+\]
+
+\subsection{7. Sliding smooth Fock localization: the all-sign
+identity}\label{sliding-smooth-fock-localization-the-all-sign-identity}
+
+Fix \(\epsilon \in (0,1/4)\). Choose a real smooth partition \(\chi_j\)
+of the line satisfying \(\sum_j\chi_j^2=1\), where the unscaled base
+cells have length one, the support of each \(\chi_j\) has length
+\(a_{\epsilon}=1+2\epsilon\), and the transition layers have width
+\(O(\epsilon)\). The translates can be arranged as
+\(\chi_j(u)=\chi(u-j)\), with at most two functions nonzero at each
+point. Standard sine/cosine interpolation at cell boundaries gives such
+a partition.
+
+For physical base-cell length \(\ell\) and shift \(s \in [0,\ell]\), set
+
+\[
+\chi_{j,s}(z)=\chi((z-s)/\ell-j).
+\]
+
+Then
+
+\[
+\sum_j|\chi_{j,s}'(z)|^2\leq\frac{C}{\epsilon^2\ell^2}.
+\tag{7.1}
+\]
+
+Averaging a full translation period gives a constant independent of
+\(z\):
+
+\[
+\frac1\ell\int_0^\ell\sum_j\chi_{j,s}(z)^4ds=q_\epsilon,
+\qquad q_\epsilon=\int_{\mathbb R}\chi(u)^4du=1-O(\epsilon)>0.
+\tag{7.2}
+\]
+
+The map \(f \to  (\chi_{j,s}f)_j\) is a one-body isometry. Its fermionic
+second quantization, independently for the two species, is an isometry
+into a tensor product of cell Fock spaces. Equivalently, multiply the
+wave function by a product of one cutoff for each particle, sum over all
+cell assignments, and group particles with the same cell label; the sum
+of the squared product cutoffs is one. The wave function remains
+antisymmetric within each species in each cell. It preserves each total
+species number exactly. For any state, its localized expectation of the
+sum of cell kinetic energies is the original kinetic energy plus the IMS
+term. Its localized expectation of the sum of same-cell contact forms is
+
+\[
+\int_{\mathbb R}\sum_j\chi_{j,s}(z)^4\rho_{+-}^{(2)}(z,z)dz.
+\tag{7.3}
+\]
+
+The density is normalized by
+
+\[
+\int\rho_{+-}^{(2)}(x,y)\,dx\,dy=n_+n_-,
+\qquad D[\Psi]=\int\rho_{+-}^{(2)}(z,z)\,dz.
+\]
+
+Expectations of the cell operators are taken in the localized Fock-space
+image of the original state. Its occupation blocks are subnormalized;
+their traces are probability weights summing to one. The local
+variational bound is applied to each normalized nonzero block and then
+multiplied by its weight. Every block preserves the original total
+counts.
+
+Thus choose the cell coupling
+
+\[
+t_\epsilon=t/q_\epsilon.
+\]
+
+After averaging over \(s\), the sum of localized interactions is
+\textbf{exactly} \(tD\), for either sign of \(t\). The
+external-potential sum is exact before averaging because
+\(\sum_j\chi_j^2=1\). Consequently
+
+\[
+\langle K_N(t)\rangle
+=\frac1\ell\int_0^\ell\left\langle\sum_jK_{j,s}(t_\epsilon)\right\rangle ds
+-\mathrm{IMS},
+\qquad
+0\leq\mathrm{IMS}\leq\frac{CN}{\epsilon^2\ell^2}.
+\tag{7.4}
+\]
+
+Each localized wave function vanishes at the endpoints of its support
+interval, so its local kinetic form has Dirichlet conditions. Formula
+(7.4) is first checked on smooth finite-particle wave functions and then
+extended by form continuity. It avoids discarding any attractive
+cross-cell interaction: the translation average and modified coupling
+account for that interaction exactly.
+
+\subsection{8. Trap lower bound}\label{trap-lower-bound}
+
+Take \(\ell=\delta N\). The support intervals have length
+\(a_{\epsilon} \delta N\). Let \(v_{j,s}\) be the infimum of
+\(V(y)=y^2/2\) on the corresponding macroscopic support interval. In a
+fixed local occupation sector, (3.5) gives
+
+\[
+K_{j,s}(t_\epsilon)\geq
+ a_\epsilon\delta N\,e_{t_\epsilon}\left(\frac{n_{j,+}}{a_\epsilon\delta N},\frac{n_{j,-}}{a_\epsilon\delta N}\right)
++v_{j,s}(n_{j,+}+n_{j,-}).
+\tag{8.1}
+\]
+
+The localized state is a superposition or mixture of occupation sectors,
+but every sector has the original exact total species numbers. Therefore
+one may minimize the right side over those occupation numbers.
+
+Represent each occupation configuration by a step profile on the
+\textbf{disjoint base cells}, of macroscopic length \(\delta\), with
+values \(r_{j,\sigma}=n_{j,\sigma}/(\delta N)\). Its masses are
+precisely \(p_{\sigma,N}\). For \(0<\eta<1\), points in a base cell and
+its enlarged support differ by at most \(a_{\epsilon} \delta\), so
+
+\[
+v_{j,s}\geq(1-\eta)V(y)-\frac{a_\epsilon^2\delta^2}{2\eta}
+\]
+
+for every \(y\) in that base cell. Combining (7.4) and (8.1), dividing
+by \(N\), and enlarging the set of step profiles to all admissible
+profiles gives
+
+\[
+\frac{\inf\operatorname{spec}K_N(t)}N\geq
+\mathcal F(t_\epsilon,a_\epsilon,1-\eta;p_N)
+-\frac{a_\epsilon^2\delta^2}{2\eta}
+-\frac{C}{\epsilon^2\delta^2N^2},
+\tag{8.2}
+\]
+
+where
+
+\[
+\mathcal F(u,a,c;p)=\inf_{\int r_\sigma=p_\sigma}
+\int_{\mathbb R}\left[a\,e_u(r_+/a,r_-/a)+c\frac{y^2}{2}(r_++r_-)\right]dy.
+\tag{8.3}
+\]
+
+This bound does not require compact support of the many-body state. The
+cubic lower bound and confining potential make the sum over infinitely
+many cells well defined from below; one can first truncate the cell set
+and then pass by monotone control after adding a uniform linear
+lower-bound correction.
+
+\subsection{9. Exact scaling and continuity close the
+limit}\label{exact-scaling-and-continuity-close-the-limit}
+
+No variable-integrand compactness theorem is needed. Scaling the
+homogeneous interval gives exactly
+
+\[
+B_t(n;L/\lambda)=\lambda^2B_{t/\lambda}(n;L).
+\]
+
+Applying this identity to the cell mixtures in both directions gives
+
+\[
+e_t(\lambda r)=\lambda^3e_{t/\lambda}(r),\qquad\lambda>0.
+\tag{9.1}
+\]
+
+For the functional (8.3), make the mass-preserving substitution
+
+\[
+y=\beta x,\qquad r(y)=s(x)/\beta,\qquad
+\beta=a^{-1/2}c^{-1/4}.
+\]
+
+Using (9.1), the local-energy coefficient is \((a\beta)^{-2}\), while
+the trap coefficient is \(c \beta^2\); both equal \(\sqrt{c}/a\).
+Therefore
+
+\[
+\mathcal F(u,a,c;p)=\frac{\sqrt c}{a}
+F_{\sqrt a\,c^{-1/4}u}(p).
+\tag{9.2}
+\]
+
+We now prove the required continuity of \(F\). The elementary spinless
+variational identity
+
+\[
+\inf_{\substack{r\geq0\\\int r=P}}\int_{\mathbb R}
+\left[k\frac{\pi^2}{6}r(y)^3+\frac{y^2}{2}r(y)\right]dy
+=\frac{\sqrt k}{2}P^2
+\tag{9.3}
+\]
+
+follows by the Euler multiplier (the minimizer is a semicircle), or by
+integrating the pointwise Legendre inequality. Inserting the bounds
+(3.2)--(3.3) and using \(\int\min(r_+,r_-)\le\min(p_+,p_-)\) gives
+
+\[
+\frac{\sqrt{1-\theta}}2(p_+^2+p_-^2)
+-\frac{18t_-^2}{\theta}\min(p_+,p_-)
+\leq F_t(p)\leq\frac12(p_++p_-)^2.
+\tag{9.4}
+\]
+
+For fixed \(t\), \(F_t\) is convex in \(p\): mix two admissible density
+profiles and use convexity of \(e_t\). It is finite, so it is continuous
+in the interior of the nonnegative quadrant. For fixed \(p\), it is
+concave in \(t\): each profile energy is concave in \(t\), and an
+infimum of concave functions is concave. The bounds (9.4) imply
+finiteness, hence continuity in \(t\).
+
+These continuities are joint. On a compact rectangle strictly inside the
+positive density quadrant, convexity in each mass coordinate and
+concavity in \(t\), together with bounds (9.4) on a slightly larger
+rectangle, bound all coordinate difference quotients uniformly. Thus
+\(F\) is locally Lipschitz there. On an axis, (9.4), with \(\theta\)
+tending to zero after the minority mass, squeezes \(F_t(p)\) to
+\(p_+^2/2\) or \(p_-^2/2\); the squeeze is uniform for \(t\) in compact
+intervals and majority masses in bounded sets. At the origin, first fix
+\(\theta=1/2\) in the lower bound. This proves joint continuity on the
+whole domain. In particular,
+
+\[
+F_t(P,0)=F_t(0,P)=\frac12P^2.
+\tag{9.5}
+\]
+
+In (8.2), first let \(N \to  \infty\) with \(\epsilon,\delta,\eta\)
+fixed and use (9.2) and joint continuity for \(p_N \to  p\). Next let
+\(\delta \to  0\), then \(\eta \to  0\), and finally
+\(\epsilon \to  0\). Since \(q_{\epsilon} \to  1\) and
+\(a_{\epsilon} \to  1\), the exact identity (9.2) proves
+
+\[
+\liminf_{N\to\infty}\frac{\inf\operatorname{spec}K_N(t)}N\geq F_t(p).
+\tag{9.6}
+\]
+
+Together with (6.1) and the exact dilation (5.1), this proves (1.1) for
+every real \(t\).
+
+\subsection{10. Zero coupling and full
+polarization}\label{zero-coupling-and-full-polarization}
+
+At zero coupling, each spin species fills the harmonic-oscillator levels
+independently. Since the one-particle energies are \(k+1/2\),
+
+\[
+E_{n_+,n_-}(0)
+=\sum_{k=0}^{n_+-1}(k+1/2)+\sum_{k=0}^{n_--1}(k+1/2)
+=\frac{n_+^2+n_-^2}{2}.
+\]
+
+Thus \(F_0(p_+,p_-)=(p_+^2+p_-^2)/2\), and
+
+\[
+f_b(0)=\frac14+b^2.
+\]
+
+In the fully polarized sector, antisymmetry makes every contact trace
+zero. Hence \(E_{N,N/2}(g)=N^2/2\) for every real \(g\), and
+\(f_{1/2}(t)=1/2\). The joint continuity proved above also covers
+sequences with a vanishing minority fraction but a nonzero minority
+count.
+
+\section{The strong-repulsion
+endpoint}\label{the-strong-repulsion-endpoint}
+
+\subsection{1. Hard-core limit in a fixed Dirichlet
+box}\label{hard-core-limit-in-a-fixed-dirichlet-box}
+
+For fixed finite occupation \(n=(n_+,n_-)\) and fixed length \(L_0\),
+
+\[
+B_t(n;L_0)\uparrow G_{L_0}(n_++n_-)
+:=\frac{\pi^2}{2L_0^2}\sum_{k=1}^{n_++n_-}k^2
+\qquad (t\to+\infty).
+\tag{R.1}
+\]
+
+Monotonicity is immediate from the nonnegative contact form, and the
+completely antisymmetric spatial determinant supplies the upper bound
+\(G\). For a sequence of near minimizers, the kinetic energy is
+uniformly bounded and the contact expectation is at most \((G+o(1))/t\).
+Compactness of the bounded-box \(H^1\) embedding gives a strongly
+\(L^2\) convergent subsequence. The same subsequence converges weakly in
+\(H^1\). Continuity of each collision trace map therefore gives weak
+trace convergence. Every unlike-species trace norm tends to zero because
+its square is bounded by the contact expectation, while equal-species
+traces vanish by antisymmetry. Hence every collision trace of the limit
+is zero. Strong compactness of the trace map is not required.
+
+Restrict that limit to each chamber defined by a strict ordering of all
+particle coordinates. Its boundary values vanish on collisions and on
+the outer walls. The Dirichlet kinetic energy in one such chamber has
+bottom \(G\): antisymmetric reflection of any chamber test function
+gives a spinless fermionic test function on the cube with identical
+Rayleigh quotient, and restriction of the free fermion determinant gives
+the reverse bound. Thus the limiting kinetic energy is at least \(G\);
+weak lower semicontinuity proves (R.1). This also covers the
+single-species sectors, where it is an identity for every \(t\).
+
+\subsection{2. Fixed-cell occupation
+envelopes}\label{fixed-cell-occupation-envelopes}
+
+For \(z=(z_+,z_-) \in [0,\infty)^2\), define
+
+\[
+h_{t,L_0}(z)=\inf\left\{\sum_{n\in\mathbb N^2}\mu_n B_t(n;L_0):
+\mu_n\geq0,\ \sum_n\mu_n=1,\ \sum_n\mu_n n=z\right\}.
+\tag{R.2}
+\]
+
+Countable mixtures are allowed. The function is finite since a mean can
+be represented using the four surrounding lattice points; no equivalence
+with a finite-support definition is needed below. For \(t\ge 0\), the
+free kinetic lower bound gives
+
+\[
+B_t(n;L_0)\geq\frac{c}{L_0^2}(n_+^3+n_-^3).
+\tag{R.3}
+\]
+
+Consequently bounded-energy probability measures have uniformly bounded
+third moments. Their weak limits preserve first moments. This proves
+lower semicontinuity of \(h_{t,L_0}\) and existence of minimizers
+whenever needed: use tightness on the discrete occupation space and
+Fatou's lemma, with (R.3) to preserve the means.
+
+For every fixed \(z\),
+
+\[
+h_{t,L_0}(z)\uparrow h_{\infty,L_0}(z),
+\tag{R.4}
+\]
+
+where the last function is defined by (R.2) with \(B_t(n;L_0)\) replaced
+by \(G_{L_0}(n_++n_-)\). To justify the order of limit and minimization,
+take near minimizing measures for any sequence \(t_j \to  \infty\).
+Their energies are bounded above by a fixed hard-core trial mixture, so
+(R.3) gives a uniform third-moment bound. Extract a weak limiting
+measure with the same means. For each fixed \(T\) and each finite set of
+occupations, use \(B_{t_j}\ge B_T\) for large \(j\), then pass to the
+limit. Increase the finite set to all occupations and then send
+\(T \to  \infty\), using (R.1) and monotone convergence. This gives the
+required lower bound; the upper bound is immediate.
+
+Since \(G_{L_0}(k)\ge c k^3/L_0^2\), Jensen's inequality yields
+
+\[
+h_{\infty,L_0}(z)\geq\frac{c}{L_0^2}(z_++z_-)^3.
+\tag{R.5}
+\]
+
+No assertion about uniform finite-particle convergence in (R.1) is
+needed; the occupation-moment argument is what makes the passage
+rigorous.
+
+\subsection{3. Homogeneous energy density at infinite
+repulsion}\label{homogeneous-energy-density-at-infinite-repulsion}
+
+Fix an overlap parameter \(\epsilon \in (0,1/4)\) and a microscopic
+base-cell length \(\ell\); let \(a=1+2\epsilon\). Localize a homogeneous
+Dirichlet state on \([0,L]\) by the smooth partition from the trap
+proof. For \(t\ge 0\), one may use the same coupling \(t\) in each cell,
+because the same-cell contact factor \(\sum_j\chi_j^4\) is at most one.
+Thus the original energy is bounded below by the sum of localized cell
+energies minus \(CN/(\epsilon^2 \ell^2)\).
+
+At most \(K_L=\lceil L/\ell\rceil+3\) cell supports intersect \([0,L]\);
+pad with empty cells to have exactly that number. Each support has
+length \(a \ell\). Every local occupation configuration, and hence every
+mixture of such configurations, has energy at least
+
+\[
+K_L h_{t,a\ell}(n/K_L).
+\]
+
+Consequently
+
+\[
+B_t(n;L)\geq K_L h_{t,a\ell}(n/K_L)-\frac{C(n_++n_-)}{\epsilon^2\ell^2}.
+\tag{R.6}
+\]
+
+Let \(L \to  \infty\) with \(n/L \to  r\). Use the already proved
+canonical thermodynamic limit, \(K_L/L \to  1/\ell\), and lower
+semicontinuity of the occupation envelope. The result is
+
+\[
+e_t(r)\geq\frac1\ell h_{t,a\ell}(\ell r)-\frac{C\rho}{\epsilon^2\ell^2}.
+\tag{R.7}
+\]
+
+Write \(\rho=r_++r_-\). The density \(e_t(r)\) is nondecreasing in \(t\)
+and bounded above by \(c \rho^3\). Let \(t \to  \infty\) in (R.7); (R.4)
+and (R.5) give
+
+\[
+\lim_{t\to+\infty}e_t(r)\geq\frac{c}{a^2}\rho^3-\frac{C\rho}{\epsilon^2\ell^2}.
+\]
+
+First send \(\ell \to  \infty\) at fixed \(\epsilon\), then
+\(\epsilon \to  0\). The matching upper bound proves
+
+\[
+\boxed{\displaystyle e_t(r_+,r_-)\uparrow\frac{\pi^2}{6}(r_++r_-)^3.}
+\tag{R.8}
+\]
+
+\subsection{4. Trapped energy at infinite
+repulsion}\label{trapped-energy-at-infinite-repulsion}
+
+For fixed masses \(p\), take any sequence \(t_j \to  \infty\) and
+profiles \(r_j\) with energy within \(1/j\) of \(F_{t_j}(p)\). The bound
+\(F_t(p)\le P^2/2\), where \(P=p_++p_-\), together with
+
+\[
+e_t(r)\geq c(r_+^3+r_-^3),\qquad t\geq0,
+\]
+
+gives uniform \(L^3\) bounds and uniform second moments. Pass to a
+weakly convergent \(L^3\) subsequence. The moment bound gives uniform
+tightness of the masses, so the limit has the same prescribed masses.
+
+Fix \(T\ge 0\). For large \(j\), \(e_{t_j}\ge e_T\). The integral of the
+finite nonnegative convex function \(e_T\) is weakly lower
+semicontinuous, and the nonnegative potential term is lower
+semicontinuous by compact truncation. Hence
+
+\[
+\liminf_j F_{t_j}(p)\geq
+\int_{\mathbb R}\left[e_T(r(y))+\frac{y^2}{2}(r_+(y)+r_-(y))\right]dy.
+\]
+
+The convex-integral semicontinuity used here is elementary: on a bounded
+spatial interval, represent \(e_T\) as a supremum of affine supporting
+functions and approximate that supremum by finite maxima; then remove
+the interval using nonnegativity. Now send \(T \to  \infty\), using
+(R.8) and monotone convergence. The result is at least the spinless
+variational minimum \(P^2/2\). The upper bound already holds for every
+\(t\), so
+
+\[
+\boxed{\displaystyle \lim_{t\to+\infty}F_t(p_+,p_-)=\frac12(p_++p_-)^2.}
+\tag{R.9}
+\]
+
+For the Ma--Yang normalization \(P=1\), this is \(f_b(+\infty)=1/2\) for
+every \(b\).
+
+\section{Sharp attractive finite-system
+bound}\label{sharp-attractive-finite-system-bound}
+
+\subsection{The conclusion}\label{the-conclusion}
+
+Let \(n\ge m\ge0\), \(N=n+m\), and let \(\Psi\) be a normalized function
+in \(H^1(\mathbb R^N)\), antisymmetric separately in \(n\) coordinates
+of one species and \(m\) coordinates of the other. Define
+
+\[
+T[\Psi]=\frac12\sum_{j=1}^N\|\partial_j\Psi\|_2^2,
+\qquad
+D[\Psi]=\sum_{i=1}^n\sum_{j=1}^m\int\delta(x_i-y_j)|\Psi|^2.
+\]
+
+Then, for every \(a\ge0\),
+
+\[
+\boxed{T[\Psi]-aD[\Psi]\ge-\frac{a^2m}{4}.}
+\tag{S.1}
+\]
+
+Equivalently,
+
+\[
+\boxed{D[\Psi]^2\le mT[\Psi].}
+\tag{S.2}
+\]
+
+The proof combines the physical spectral support theorem below with an
+explicit finite-group projection. Appendix F proves the physical support
+theorem from the invariant spectral isometry and algebraic propagation
+in {[}4{]}.
+
+\subsection{The physical spectral support
+theorem}\label{the-physical-spectral-support-theorem}
+
+Heckman--Opdam {[}4, Theorem 1.5 and Remark 3.21{]} supplies the
+invariant positive isometry. Appendix F upgrades that input to the
+physical support statement needed here, proving each Hilbert-space and
+domain step. Surjectivity onto a preassigned parameter space is
+unnecessary. The erratum {[}5{]} concerns attribution and terminology.
+
+\textbf{Theorem P (physical spectral support).} For every \(N\ge1\) and
+every \(k<0\), let
+
+\[
+\mathscr H_k=-\sum_{i=1}^N\partial_{z_i}^2+2k\sum_{i<j}\delta(z_i-z_j),
+\qquad k=-a<0,
+\tag{S.3}
+\]
+
+be the selfadjoint operator defined by its closed trace form on
+\(H^1(\mathbb R^N)\). For partitions \(q=(q_1,\ldots,q_r)\) of \(N\),
+put
+
+\[
+\lambda_{j,s}=i\nu_j+a\left(s-\frac{q_j+1}{2}\right),
+\qquad 1\le s\le q_j,\quad \nu_j\in\mathbb R.
+\tag{S.4}
+\]
+
+There exists a \(W=S_N\)-equivariant isometry
+
+\[
+\mathcal U:L^2(\mathbb R^N)\longrightarrow
+\bigoplus_q\int^{\oplus}
+\left(U(\lambda(q,\nu),k)\otimes\mathcal M_{q,\nu}\right)d\mu_q(\nu),
+\tag{P.1}
+\]
+
+with nonnegative measures and trivial \(W\)-action on the multiplicity
+spaces. The action on the source is ordinary coordinate permutation. For
+every Borel set \(I\subset\mathbb R\), this isometry satisfies
+
+\[
+\mathcal U\mathbf1_I(\mathscr H_k)
+=\mathbf1_{\{\varepsilon(q,\nu)\in I\}}\mathcal U,
+\qquad
+\varepsilon(q,\nu)=-\sum_{j,s}\lambda_{j,s}^2.
+\tag{P.2}
+\]
+
+Here \(U(\lambda,k)\) is the irreducible spherical module inside the
+joint exponential-polynomial eigenspace \(E(\lambda)\) of {[}4, Section
+2{]}. Neither surjectivity in (P.1) nor an exact multiplicity formula is
+required. It is also enough to replace the displayed fibers by invariant
+subspaces with the same permutation-type inclusion used below.
+
+\textbf{Proof.} Appendix F gives the construction. The first-order
+differential-reflection generators are closed on full directional
+Sobolev domains. Smooth approximation proves commutation of their
+groups. Gaussian averaging identifies their quadratic center with the
+actual contact-form heat semigroup. On every bounded energy band,
+chamber analyticity and common-vertex evaluation prove that spherical
+vectors generate the whole physical representation. Compact common graph
+cores transfer the invariant isometry to all closed central operators.
+Joint central decomposition then gives finite-dimensional positive
+fibers, and an explicit matrix-coefficient map embeds each irreducible
+physical factor into \(E(\lambda)\) as \(U(\lambda,k)\). These steps
+prove (P.1)--(P.2), including possible coincident string centers.
+
+We next compute the permutation types of the actual fibers furnished by
+this theorem.
+
+\subsection{The spatial permutation types, including coincident
+momenta}\label{the-spatial-permutation-types-including-coincident-momenta}
+
+Let \(W=S_N\), with roots \(e_i-e_j\), \(i<j\), positive chamber
+\(z_1>\cdots>z_N\), and adjacent reflections \(s_i\). The graded Hecke
+algebra \(\mathbb H_k\) in {[}4, Definition 2.2{]} is generated by
+polynomial derivative symbols and \(W\), with the cross relations stated
+there. Its integral-reflection realization satisfies
+
+\[
+Q(s_i,k)e^{(\mu,z)}
+=\frac{k}{\mu_i-\mu_{i+1}}e^{(\mu,z)}
++\left(1-\frac{k}{\mu_i-\mu_{i+1}}\right)e^{(s_i\mu,z)}.
+\tag{S.5}
+\]
+
+Arrange each cluster in (S.4) in a contiguous block, with its real
+entries increasing. Put
+
+\[
+W_q=S_{q_1}\times\cdots\times S_{q_r}.
+\]
+
+If \(s_i\) is inside a block, \(\lambda_i-\lambda_{i+1}=-a=k\), so (S.5)
+gives \(Q(s_i,k)e^{(\lambda,z)}=e^{(\lambda,z)}\). Polynomial
+derivatives act on this exponential by evaluation at \(\lambda\).
+
+Let \(\mathbb H_q\) be the parabolic subalgebra generated by the full
+polynomial algebra and \(W_q\). The exponential therefore defines a
+one-dimensional \(\mathbb H_q\)-module \(\mathbb C_\lambda\), on which
+\(W_q\) acts trivially. There is a nonzero module map
+
+\[
+M_q(\lambda):=\mathbb H_k\otimes_{\mathbb H_q}\mathbb C_\lambda
+\longrightarrow E(\lambda),
+\qquad h\otimes1\longmapsto h e^{(\lambda,z)}.
+\tag{S.6}
+\]
+
+Here \(E(\lambda)\) is the joint constant-coefficient eigenspace used in
+{[}4, Section 2{]}. It is finite dimensional. That section identifies
+\(U(\lambda,k)\) as its unique irreducible submodule. The algebraic
+uniqueness can also be checked directly. Every vector of \(E(\lambda)\)
+is an analytic exponential-polynomial. In a nonzero Hecke submodule,
+some polynomial derivative of a nonzero vector has nonzero value at the
+origin. Each \(Q(w,k)\) preserves evaluation at the origin, so averaging
+that derivative over \(W\) gives a nonzero vector on the unique
+spherical line. Every nonzero submodule therefore contains the cyclic
+module \(U(\lambda,k)\); applying the same observation to a submodule of
+\(U\) proves irreducibility. Consequently the nonzero image of (S.6)
+contains \(U(\lambda,k)\). The separate physical realization is
+established in Appendix F. The uniqueness of the spherical line,
+including singular parameters, follows from {[}4, Theorem 1.2{]} and
+injective propagation.
+
+The polynomial-times-group basis of the graded Hecke algebra, and the
+analogous basis for its parabolic subalgebra, give
+
+\[
+M_q(\lambda)|_W
+\simeq \operatorname{Ind}_{W_q}^{W}\mathbf1.
+\tag{S.7}
+\]
+
+Thus
+
+\[
+\boxed{U(\lambda,k)|_W\text{ is a subquotient of }
+\operatorname{Ind}_{W_q}^{W}\mathbf1.}
+\tag{S.8}
+\]
+
+Representations of a finite group over \(\mathbb C\) are semisimple.
+Therefore every permutation type of the physical fiber occurs in this
+induced permutation module. This inclusion suffices for the energy
+bound. It holds also when cluster momenta coincide, so the argument does
+not require deletion of exceptional spectral parameters.
+
+The group action is the ordinary spatial permutation action. Indeed, the
+propagation map in {[}4, equation (2.6){]} gives directly
+
+\[
+(Q(v,k)f)_+=v f_+.
+\]
+
+Appendix D provides a second derivation: at distinct cluster momenta,
+the inclusion (S.8) is an equality, obtained by explicitly counting and
+exchanging the nonzero exponential terms.
+
+\subsection{Projecting to the physical fermionic
+space}\label{projecting-to-the-physical-fermionic-space}
+
+There are two equivalent finite-dimensional checks.
+
+\subsubsection{Direct separate-species
+check}\label{direct-separate-species-check}
+
+Let \(K=S_n\times S_m\). The separately antisymmetric sector is the
+range of the alternating projection for \(K\). A permutation-module
+basis for the induced module in (S.7) is the set of labeled block
+decompositions with block sizes \(q_1,\ldots,q_r\).
+
+If any block has at least three labels, it contains at least two labels
+of the same species. Exchanging these labels is an element of \(K\) with
+sign \(-1\) that fixes the basis vector. Its alternating projection is
+therefore zero. Since this applies to every basis vector, and the
+alternating projection is exact on finite-group subquotients, the
+physical fiber also vanishes in the separately antisymmetric space
+whenever some \(q_j\ge3\).
+
+When all blocks have size one or two, a size-two block can survive only
+if it contains one label of each species. The two-element blocks are
+disjoint. If their number is \(p\), survival therefore requires
+
+\[
+p\le\min(n,m)=m.
+\tag{S.9}
+\]
+
+This proves exactly the needed selection rule without assuming that
+individual particles have already paired in the original correlated
+wavefunction.
+
+\subsubsection{Spin-space check}\label{spin-space-check}
+
+As an independent check of the exclusion rule, attach
+\((\mathbb C^2)^{\otimes N}\) and project the combined coordinate-spin
+action to its alternating representation. Frobenius reciprocity
+identifies the sign multiplicity in the induced module tensor spin space
+with the alternating subspace of the spin representation restricted to
+\(W_q\), namely
+
+\[
+\bigotimes_{j=1}^r\bigwedge^{q_j}\mathbb C^2.
+\tag{S.10}
+\]
+
+Every factor with \(q_j>2\) vanishes. Each surviving two-particle factor
+is a singlet, using one spin of each kind, so (S.9) follows in each
+fixed-population weight space.
+
+\subsection{The energy and the quadratic-form
+bound}\label{the-energy-and-the-quadratic-form-bound}
+
+The arithmetic progression in (S.4) obeys
+
+\[
+\sum_{s=1}^{q}\left(s-\frac{q+1}{2}\right)=0,
+\qquad
+\sum_{s=1}^{q}\left(s-\frac{q+1}{2}\right)^2
+=\frac{q(q^2-1)}{12}.
+\]
+
+Thus the spectral energy of \(\mathscr H_{-a}/2\) on the partition fiber
+is
+
+\[
+\mathcal E(q,\nu)
+=\frac12\sum_{j=1}^rq_j\nu_j^2
+-\frac{a^2}{24}\sum_{j=1}^rq_j(q_j^2-1).
+\tag{S.11}
+\]
+
+In the physical sector only sizes one and two survive. With \(p\)
+two-particle clusters, this simplifies to
+
+\[
+\mathcal E(q,\nu)
+=\frac12\sum_jq_j\nu_j^2-\frac{a^2p}{4}
+\ge-\frac{a^2m}{4}.
+\tag{S.12}
+\]
+
+Theorem P, equivariance, and (P.2) transfer this bound to the whole
+physical separately antisymmetric sector. The isometry preserves norms
+and excludes a missed physical summand; an onto transform is
+unnecessary. On that sector the equal-species contact traces are zero,
+and therefore
+
+\[
+\frac12\mathscr H_{-a}=T-aD.
+\]
+
+The operator lower bound extends to its closed quadratic-form domain,
+proving (S.1) for every admissible physical form-domain state. The case
+\(a=0\) is immediate. For \(m>0\), taking the supremum of \(aD-a^2m/4\)
+over \(a\ge0\) gives \(D^2/m\), proving (S.2); for \(m=0\), \(D=0\).
+
+\section{The strong-attraction
+endpoint}\label{the-strong-attraction-endpoint}
+
+\subsection{Uniform attractive upper bound from disjoint
+dimers}\label{uniform-attractive-upper-bound-from-disjoint-dimers}
+
+There is an absolute constant \(C\) such that for every admissible
+\(N,J\) and every \(t\le -1\),
+
+\[
+\frac{E_{N,J}(t\sqrt N)}{N^2}
+\leq-\frac{m}{4N}t^2+C.
+\tag{A}
+\]
+
+Here is a construction with constants uniform in \(N\) and \(t\).
+
+First consider two opposite-spin particles in the unit interval with
+Dirichlet walls. In center and relative coordinates,
+
+\[
+R=(x+y)/2,\qquad r=x-y,
+\]
+
+one has
+
+\[
+-\frac12(\partial_x^2+\partial_y^2)+t\delta(x-y)
+=-\frac14\partial_R^2-\partial_r^2+t\delta(r).
+\]
+
+The normalized full-line relative bound state is
+
+\[
+\phi_t(r)=\sqrt{|t|/2}\,e^{-|t||r|/2},
+\qquad e_{\mathrm{rel}}=-t^2/4.
+\]
+
+Choose a fixed normalized smooth center function supported in
+\(|R|<1/4\) and multiply \(\phi_t\) by a fixed even smooth cutoff
+supported in \(|r|<1/4\), equal to one near zero. Normalize. This
+symmetric spatial trial function lies strictly inside the unit square.
+The center kinetic energy is bounded by an absolute constant. For the
+relative cutoff \(\chi\), integration by parts against the exact
+relative bound state gives
+
+\[
+\frac{\langle\chi\phi_t,(-\partial_r^2+t\delta(r))\chi\phi_t\rangle}
+{\|\chi\phi_t\|_2^2}+\frac{t^2}{4}
+=\frac{\int |\chi'|^2|\phi_t|^2}{\int\chi^2|\phi_t|^2}.
+\]
+
+The denominator is bounded away from zero for \(|t|\ge1\), because
+\(\chi=1\) on a fixed neighborhood of zero. The numerator is bounded
+uniformly, and decays exponentially as \(|t|\) grows. Hence the
+two-particle energy is at most \(-t^2/4+C_0\). The spin state is a
+singlet.
+
+Place \(n\) disjoint intervals, each of length \(N^{-1/2}\), centered
+symmetrically about zero. Put one such singlet pair in each of \(m\)
+cells, and one spin-up particle in the lowest Dirichlet mode in each of
+the remaining \(n-m\) cells. Antisymmetrize the resulting Fock product.
+Disjoint supports make its norm and energy factorize and eliminate all
+intercell contact terms. Every cell state is either a singlet or an up
+spin, so the whole state has total spin exactly \((n-m)/2=J\).
+
+Under the cell rescaling, kinetic and contact energies are multiplied by
+\(N\), since \(g=t \sqrt{N}\). The pair contribution is at most
+
+\[
+mN(-t^2/4+C_0),
+\]
+
+and the unpaired contribution is \((n-m)N \pi^2/2\). Every coordinate is
+bounded in absolute value by \(n/(2 \sqrt{N})\le \sqrt{N}/2\), so the
+total trapping energy is at most \(N^2/8\). This proves (A), for example
+with \(C=C_0+\pi^2/2+1/8\).
+
+\subsection{A complementary monotonicity
+argument}\label{a-complementary-monotonicity-argument}
+
+Taking \(\alpha=\beta=1\) in Appendix A gives \(T-aD\ge-18a^2m\). The
+scaling theorem and the independent upper bound (A) therefore imply, for
+every \(a\ge1\),
+
+\[
+-18a^2\left(\frac12-b\right)
+\le f_b(-a)
+\le-\frac{a^2}{4}\left(\frac12-b\right)+C.
+\tag{U.1}
+\]
+
+The weaker bounds (U.1), available without the sharp spectral estimate,
+already show existence and monotonicity of the normalized attractive
+limit. The following independent argument records that additional
+structure. The change of profile \(r_\sigma(y)=a s_\sigma(ay)\)
+preserves both masses and is a bijection of the admissible class.
+Consequently
+
+\[
+\frac{F_{-a}(p)}{a^2}
+=\inf_{\int s_\sigma=p_\sigma}
+\int_{\mathbb R}\left[e_{-1}(s(y))
++a^{-4}\frac{y^2}{2}(s_+(y)+s_-(y))\right]dy.
+\tag{U.2}
+\]
+
+The right side is nonincreasing in \(a\) and bounded below. Thus
+
+\[
+\ell_b:=\lim_{a\to\infty}\frac{f_b(-a)}{a^2}
+\quad\hbox{exists},\qquad
+-18\left(\frac12-b\right)\le\ell_b
+\le-\frac14\left(\frac12-b\right).
+\tag{U.3}
+\]
+
+This convergence is uniform in \(b\). Indeed, the pointwise finite limit
+is convex in the masses, as the limit of the convex functions
+\(F_{-a}(p)/a^2\). On the full unit-mass segment it is continuous in the
+interior; symmetry and (U.3) give continuity at both polarized
+endpoints. The finite-\(a\) functions are continuous by Section 9 and
+decrease with \(a\). Dini's theorem applies along positive integers, and
+monotonicity extends the uniform convergence to all real \(a\to\infty\).
+The sharp lower estimate now identifies this limit explicitly, as shown
+next.
+
+\subsection{Identification of the attractive
+coefficient}\label{identification-of-the-attractive-coefficient}
+
+The sharp finite-system estimate (S.1), applied at coupling magnitude
+\(a\sqrt N\), and nonnegativity of the harmonic potential give
+
+\[
+\frac{E_{N,J}(-a\sqrt N)}{N^2}\ge-\frac{a^2m}{4N}.
+\tag{S.13}
+\]
+
+Combining (S.13) with the uniform trial bound (A) yields, for every
+\(a\ge1\),
+
+\[
+0\le\frac{E_{N,J}(-a\sqrt N)}{N^2}+\frac{a^2m}{4N}\le C.
+\tag{S.14}
+\]
+
+The constant is independent of \(a\), \(N\), and \(J\). Now use the
+already established scaling limit and \(m/N\to1/2-b\). It follows that
+
+\[
+0\le f_b(-a)+\frac{a^2}{4}\left(\frac12-b\right)\le C.
+\tag{S.15}
+\]
+
+Divide by \(a^2\) and let \(a\to\infty\). This identifies the
+coefficient:
+
+\[
+\boxed{\displaystyle
+\lim_{a\to\infty}\frac{f_b(-a)}{a^2}
+=-\frac14\left(\frac12-b\right).}
+\tag{S.16}
+\]
+
+The convergence in (S.16) is uniform over \(b\in[0,1/2]\). At full
+polarization the ratio limit is zero, consistently with the exact
+identity \(f_{1/2}(t)=1/2\); an asymptotic equivalence to the
+identically zero leading term is not asserted.
+
+\section{Appendix A. Proof of minority-proportional
+stability}\label{appendix-a.-proof-of-minority-proportional-stability}
+
+\subsection{Statement}\label{statement}
+
+Let \(n \ge  m \ge  0\). On functions antisymmetric separately in
+majority coordinates \(x_1,\ldots,x_n\) and minority coordinates
+\(y_1,\ldots,y_m\), set
+
+\[
+T_x=\frac12\sum_{i=1}^{n}\|\partial_{x_i}\Psi\|_2^2,
+\qquad T_y=\frac12\sum_{j=1}^{m}\|\partial_{y_j}\Psi\|_2^2,
+\qquad D=\sum_{i=1}^{n}\sum_{j=1}^{m}\int\delta(x_i-y_j)|\Psi|^2.
+\]
+
+For normalized wave functions on the full line, every \(a \ge  0\) and
+\(\alpha,\beta > 0\) satisfy
+
+\[
+\alpha T_x+\beta T_y-aD
+\geq-\left(\frac{2}{\alpha}+\frac{16}{\beta}\right)a^2m.
+\tag{A.1}
+\]
+
+Consequently, for \(0 < \epsilon < 1\),
+
+\[
+T_x+T_y-aD\geq(1-\epsilon)(T_x+T_y)-\frac{18a^2m}{\epsilon}.
+\tag{A.2}
+\]
+
+The same inequalities hold with Dirichlet boundary conditions on any
+finite interval, by zero extension. When \(m=0\), the contact term
+vanishes exactly.
+
+These constants are deliberately nonoptimal. In particular this is not
+the sharp binding inequality with coefficient \(1/4\).
+
+\subsection{1. One delta impurity in one
+interval}\label{one-delta-impurity-in-one-interval}
+
+Let \(I\) be a finite interval or half-line, let \(z\) be in its
+closure, and consider the Neumann quadratic form
+
+\[
+h[u]=\frac{\alpha}{2}\int_I|u'|^2-a|u(z)|^2.
+\]
+
+Let \(d\) be the longer distance from \(z\) to an endpoint, allowing
+\(d=+\infty\). The fundamental theorem of calculus, followed by
+averaging over that side, gives
+
+\[
+|u(z)|^2\leq d^{-1}\|u\|_2^2+2\|u\|_2\|u'\|_2,
+\tag{A.3}
+\]
+
+where \(d^{-1}=0\) if the side is unbounded. For an unbounded side, use
+a sequence of points tending to infinity at which \(u\) tends to zero;
+this follows from \(u\in H^1\) and \(u\in L^2\).
+
+Completing the square gives
+
+\[
+h[u]\geq-\left(\frac{2a^2}{\alpha}+\frac{a}{d}\right)\|u\|_2^2.
+\tag{A.4}
+\]
+
+The negative spectral subspace of \(h\) has dimension at most one.
+Indeed, any two-dimensional strictly negative form subspace contains a
+nonzero vector with \(u(z)=0\), on which the form is nonnegative. Thus
+the sum of all negative eigenvalues is bounded below by the right-hand
+coefficient in (A.4).
+
+\subsection{2. The majority fermions at fixed minority
+positions}\label{the-majority-fermions-at-fixed-minority-positions}
+
+Fix strictly ordered positions
+
+\[
+y_1<\cdots<y_m.
+\]
+
+For \(m \ge  2\), split the full line at \((y_j+y_{j+1})/2\), imposing
+Neumann conditions at the cuts. Each cell contains one delta impurity.
+The two exterior cells have an unbounded side. Interior cells have
+longer side
+
+\[
+d_j=\frac12\max(y_j-y_{j-1},y_{j+1}-y_j).
+\]
+
+The estimate
+
+\[
+\sum_jd_j^{-1}\leq4\sum_{j=1}^{m-1}(y_{j+1}-y_j)^{-1}
+\tag{A.5}
+\]
+
+is valid (with room to spare). For \(m=1\), take the single cell to be
+the full line; its inverse side length is zero.
+
+Neumann bracketing lowers the one-body majority Hamiltonian. The
+antisymmetry in the majority coordinates implies that its many-body
+energy is bounded below by the sum of its negative one-body eigenvalues.
+This remains true for an arbitrary correlated majority state. If the
+conditional state has squared norm \(M(y)\), its one-particle density
+matrix satisfies \(0\le\gamma_y\le M(y)I\) and
+\(\operatorname{Tr}\gamma_y=nM(y)\). The variational bound is therefore
+multiplied by \(M(y)\) before integration in \(y\). This is the
+conditional form of the fermionic min-max principle. Combining (A.4) and
+(A.5), and then integrating in the minority variables, gives
+
+\[
+\alpha T_x-aD\geq
+-\frac{2a^2m}{\alpha}
+-4a\left\langle\sum_{j=1}^{m-1}(y_{j+1}-y_j)^{-1}\right\rangle.
+\tag{A.6}
+\]
+
+All inequalities are quadratic-form inequalities. Conditional majority
+wave functions need not be normalized: multiply the fixed-position
+operator lower bound by the conditional norm before integrating.
+Coincident minority positions form a null set and are also fermionic
+nodal hyperplanes.
+
+\subsection{3. Minority fermionic Hardy
+inequality}\label{minority-fermionic-hardy-inequality}
+
+On the ordered chamber \(y_1<\ldots<y_m\), define
+
+\[
+\Delta(y)=\prod_{i<j}(y_j-y_i),
+\qquad A=\frac12\nabla\log\Delta.
+\]
+
+The elementary three-index cancellation
+
+\[
+\frac1{(y_i-y_j)(y_i-y_k)}+
+\frac1{(y_j-y_i)(y_j-y_k)}+
+\frac1{(y_k-y_i)(y_k-y_j)}=0
+\]
+
+implies
+
+\[
+|\nabla\log\Delta|^2=2\sum_{i<j}(y_i-y_j)^{-2},
+\qquad
+\nabla\cdot A+|A|^2=-\frac12\sum_{i<j}(y_i-y_j)^{-2}.
+\]
+
+For smooth compactly supported antisymmetric functions, integration by
+parts therefore yields
+
+\[
+\int|\nabla\Psi-A\Psi|^2
+=\int|\nabla\Psi|^2-
+\frac12\int\sum_{i<j}(y_i-y_j)^{-2}|\Psi|^2.
+\tag{A.7}
+\]
+
+Collision boundary terms vanish: smooth antisymmetry supplies a linear
+zero on every collision wall, so the boundary expression \(A|\Psi|^2\)
+tends to zero there. More formally, first prove the identity on smooth
+functions compactly supported inside the ordered chamber, then use their
+density in the collision-Dirichlet form domain and lower semicontinuity
+of the nonnegative singular integral. Restriction of an antisymmetric
+\(H^1\) function has zero trace on collision walls. This avoids assuming
+regularity at intersections of several walls. The same calculation
+applies to Hilbert-space-valued functions of \(y\), with all majority
+coordinates as spectator variables.
+
+Nonnegativity of the left side gives
+
+\[
+T_y\geq\frac14\left\langle\sum_{i<j}(y_i-y_j)^{-2}\right\rangle
+\geq\frac14\left\langle\sum_{j=1}^{m-1}(y_{j+1}-y_j)^{-2}\right\rangle.
+\tag{A.8}
+\]
+
+For a finite interval with Neumann outer boundaries, the identity (A.7)
+additionally contains \(-\int_{\partial\Omega}A\cdot\nu\,|\Psi|^2\) on
+its right side. At the outer left face, \(A_1 < 0\) and \(n_1=-1\); at
+the outer right face, \(A_m>0\) and \(n_m=1\). Thus \(A\cdot\nu\ge0\),
+and rearranging the identity only strengthens (A.8). This boundary sign
+is positive in the resulting lower bound for \(T_y\).
+
+\subsection{4. Combining the bounds}\label{combining-the-bounds}
+
+For every positive gap \(r\),
+
+\[
+\frac{\beta}{4r^2}-\frac{4a}{r}\geq-\frac{16a^2}{\beta}.
+\tag{A.9}
+\]
+
+Combining (A.6), (A.8), and (A.9) gives the slightly stronger bound
+
+\[
+\alpha T_x+\beta T_y-aD\geq
+-\frac{2a^2m}{\alpha}-\frac{16a^2(m-1)}{\beta}
+\]
+
+for \(m \ge  1\). Dropping the positive last correction proves (A.1),
+and taking \(\alpha=\beta=\epsilon\) proves (A.2).
+
+\section{Appendix B. Identification of the total-spin
+sector}\label{appendix-b.-identification-of-the-total-spin-sector}
+
+The main theorem is first proved for fixed populations. To identify it
+with the original total-spin problem, one may directly invoke the
+Lieb-Mattis ordering cited by Ma and Yang {[}1,3{]}. The following
+positivity argument gives a second explanation specialized to the
+harmonic trap.
+
+Let \(n\ge m\), \(J=(n-m)/2\), and restrict the separately antisymmetric
+scalar representation to the connected chamber
+
+\[
+\Omega=\{x_1<\cdots<x_n,\quad y_1<\cdots<y_m\}.
+\]
+
+Restriction to this chamber, multiplied by \(\sqrt{n!m!}\), is a unitary
+map from the separately antisymmetric scalar space to the chamber space
+with collision-Dirichlet traces. Separately signed extension is its
+inverse. The standard isometric identification of the scalar population
+space with the spinful fixed-\(S_z\) space preserves inner products and
+the spin-independent Hamiltonian. The overlap argument below therefore
+takes place in a single Hilbert space.
+
+Same-species walls have Dirichlet traces. Unlike-species coincidence
+surfaces carry finite real delta forms, and do not disconnect the form
+domain. The harmonic potential is confining. The positivity-improving
+Schrödinger semigroup on this chamber therefore has a simple strictly
+positive ground state for every finite real coupling. This standard
+positivity fact can be obtained from the killed Brownian-motion
+Feynman-Kac formula with local-time weights on the unlike-species
+collision planes: all finite real coupling weights are positive.
+Fixed-particle trace bounds control these weights and the closed form.
+
+In the fixed \(S_z=J\) sector, the Hamiltonian commutes with \(S^2\).
+Simplicity implies that its ground state has definite total spin. At
+zero interaction the product of the two filled harmonic-oscillator
+Slater determinants is strictly positive on \(\Omega\), after choosing
+its overall sign: each determinant is a positive Gaussian times a
+Vandermonde polynomial in the ordered coordinates.
+
+In Fock notation this free state fills up-spin levels \(0,\ldots,n-1\)
+and down-spin levels \(0,\ldots,m-1\). The spin-raising operator
+annihilates it, since every occupied down-spin orbital already has an
+up-spin particle. Since its \(S_z\) is \(J\), it has total spin exactly
+\(J\).
+
+Its overlap with the interacting positive chamber ground state is
+strictly positive. Distinct total-spin eigenspaces are orthogonal. Thus
+the interacting ground state in the population sector also has total
+spin \(J\), proving
+
+\[
+\inf\operatorname{spec}H_{n,m}(g)=E_{n+m,(n-m)/2}(g).
+\]
+
+This is an identification of the minimizing sector, not an assertion
+that every fixed-population trial state has definite total spin.
+
+\section{Appendix C. An elementary three-particle
+certificate}\label{appendix-c.-an-elementary-three-particle-certificate}
+
+\subsection{Statement and
+normalization}\label{statement-and-normalization}
+
+Let two particles of one spin species have coordinates \(x_1,x_2\), and
+let the particle of the other species have coordinate \(y\). For
+\(a\geq0\), consider the quadratic form
+
+\[
+q_a[\psi]
+=\frac12\int_{\mathbb R^3}|\nabla\psi|^2
+-a\int_{\mathbb R^3}\bigl[\delta(y-x_1)+\delta(x_2-y)\bigr]|\psi|^2,
+\]
+
+on \(H^1(\mathbb R^3)\) functions antisymmetric under
+\(x_1\leftrightarrow x_2\). Then
+
+\[
+\boxed{q_a[\psi]\geq-\frac{a^2}{4}\|\psi\|_2^2.}
+\tag{C.1}
+\]
+
+The constant is sharp. In particular, for normalized states in this
+sector,
+
+\[
+\boxed{D[\psi]^2\leq T[\psi].}
+\tag{C.2}
+\]
+
+This proof treats arbitrary correlated states. It does not invoke the
+Bethe ansatz, spectral completeness, or a reduction to product states.
+
+\subsection{A positive threshold
+solution}\label{a-positive-threshold-solution}
+
+Assume first that \(a>0\), and put \(\gamma=a/2\). Restrict to the
+separately ordered chamber
+
+\[
+\Omega=\{(x_1,x_2,y):x_1<x_2\}.
+\]
+
+Antisymmetry imposes Dirichlet trace on its boundary. Introduce
+translation-invariant variables
+
+\[
+r=y-x_1,\qquad s=x_2-y,
+\qquad r+s>0.
+\]
+
+For any function independent of the center of mass,
+
+\[
+-\frac12(\partial_{x_1}^2+\partial_{x_2}^2+\partial_y^2)
+=-\partial_r^2-\partial_s^2+\partial_r\partial_s.
+\tag{C.3}
+\]
+
+Define the following real function on \(\Omega\):
+
+\[
+h(r,s)=
+\begin{cases}
+e^{\gamma r}-e^{-\gamma s},&r<0,\quad r+s>0,\\[2pt]
+e^{-\gamma r}+e^{-\gamma s}-2e^{-\gamma(r+s)},&r>0,\quad s>0,\\[2pt]
+e^{\gamma s}-e^{-\gamma r},&s<0,\quad r+s>0.
+\end{cases}
+\tag{C.4}
+\]
+
+The values on \(r=0\) and \(s=0\) are determined by continuity. The
+three open cases exhaust the chamber away from the contact planes.
+
+The function is strictly positive in \(\Omega\). In the first region,
+
+\[
+h=e^{\gamma r}\bigl(1-e^{-\gamma(r+s)}\bigr)>0,
+\]
+
+and the third region is the reflected version. In the middle region,
+with \(p=e^{-\gamma r}\) and \(q=e^{-\gamma s}\),
+
+\[
+h=p(1-q)+q(1-p)>0.
+\]
+
+It vanishes on the same-species boundary \(r+s=0\), with a linear zero
+away from the triple-coincidence set.
+
+Each exponential in (C.4) has bulk energy \(-\gamma^2\) under (C.3).
+Hence
+
+\[
+-\frac12\Delta h=-\gamma^2 h
+\]
+
+away from the contact planes. At \(r=0\), with \(s>0\), both traces
+equal \(1-e^{-\gamma s}\), the tangential derivative is continuous, and
+
+\[
+\begin{aligned}
+\partial_r h(0^+,s)&=-\gamma+2\gamma e^{-\gamma s},\\
+\partial_r h(0^-,s)&=\gamma.
+\end{aligned}
+\]
+
+Therefore
+
+\[
+[\partial_r h]_{r=0}
+=-2\gamma(1-e^{-\gamma s})=-a h(0,s).
+\tag{C.5}
+\]
+
+By reflection, the corresponding statement holds at \(s=0\). In the
+coordinates of (C.3), the mixed derivative produces no additional delta
+distribution: the tangential derivative is continuous across each
+contact plane. Equivalently, in the physical coordinates,
+\(|\nabla r|^2=|\nabla s|^2=2\), so the singular part of
+\(-\tfrac12\Delta h\) at \(r=0\) is
+\(-[\partial_rh]\delta(r)=a h\delta(r)\). Consequently
+
+\[
+\left[-\frac12\Delta-a\delta(r)-a\delta(s)\right]h
+=-\gamma^2h
+\quad\text{in distributions on }\Omega.
+\tag{C.6}
+\]
+
+The triple-coincidence line is part of the Dirichlet boundary, not an
+additional interior interface. There is no separate codimension-two
+interaction term in (C.6).
+
+\subsection{Ground-state representation and domain
+justification}\label{ground-state-representation-and-domain-justification}
+
+Let \(\varphi\in C_c^\infty(\Omega)\), allowed to cross either contact
+plane. On its compact support, \(h\) is bounded below by a positive
+constant and is locally Lipschitz. Set \(u=\varphi/h\). Expanding the
+gradient and using (C.6) weakly gives
+
+\[
+\begin{aligned}
+\frac12\int_\Omega|\nabla\varphi|^2
+&-a\int_\Omega[\delta(r)+\delta(s)]|\varphi|^2
++\gamma^2\int_\Omega|\varphi|^2\\
+&=\frac12\int_\Omega h^2\left|\nabla\left(\frac\varphi h\right)\right|^2
+\geq0.
+\end{aligned}
+\tag{C.7}
+\]
+
+One can verify the identity by splitting into the three regions in
+(C.4): the interface terms are precisely canceled by (C.5). The
+weak-form calculation is also valid for complex-valued \(\varphi\), with
+real parts in the cross term.
+
+The space \(C_c^\infty(\Omega)\) is dense in \(H_0^1(\Omega)\). The two
+contact-trace forms are continuous in the \(H^1\) topology, as follows
+by zero extension across the Dirichlet wall and the ordinary hyperplane
+trace bound in \(\mathbb R^3\). Thus the inequality in (C.7) extends to
+every \(\varphi\in H_0^1(\Omega)\). No convergence assertion for its
+weighted right-hand integral is needed for this extension.
+
+The restriction of an antisymmetric \(H^1(\mathbb R^3)\) function to
+\(\Omega\) has zero trace on \(x_1=x_2\), hence lies in
+\(H_0^1(\Omega)\). Its squared norm, kinetic energy, and sum of the two
+contact expectations on the full space are twice their values on
+\(\Omega\). Doubling the chamber inequality establishes (C.1). The case
+\(a=0\) is immediate from nonnegativity of the kinetic form.
+
+For a normalized state, (C.1) gives \(T-aD+a^2/4\geq0\) for every
+\(a\geq0\). The maximizing choice in \(aD-a^2/4\) is \(a=2D\), which
+gives (C.2).
+
+\subsection{Sharpness}\label{sharpness}
+
+The two-body relative bound state is
+
+\[
+\phi_a(r)=\sqrt{a/2}\,e^{-a|r|/2},
+\qquad
+\left[-\partial_r^2-a\delta(r)\right]\phi_a
+=-\frac{a^2}{4}\phi_a.
+\]
+
+Cut it off smoothly at increasing relative distance, put its center of
+mass in an increasingly broad smooth wave packet, and put the remaining
+majority particle in a remote increasingly broad wave packet. Choose
+compact supports so the unpaired particle never meets either member of
+the dimer. Antisymmetrize in the two majority coordinates. The two
+exchange terms have disjoint supports, so after normalization the
+Rayleigh quotient is the sum of the dimer energy and the unpaired
+kinetic energy. Relative-cutoff errors tend to zero, and the two
+wave-packet kinetic energies tend to zero. Hence
+
+\[
+\inf\operatorname{spec}H_{2,1}(-a)\leq-\frac{a^2}{4}.
+\]
+
+Together with (C.1), this proves equality. This also provides an
+elementary independent check of the dimer coefficient in the general
+spectral argument.
+
+\section{Appendix D. An explicit generic-fiber
+check}\label{appendix-d.-an-explicit-generic-fiber-check}
+
+Let \(W=S_N\), with positive roots \(e_i-e_j\), \(i<j\), and positive
+chamber \(z_1>\cdots>z_N\). For a regular parameter, the spherical
+vector before propagation is
+
+\[
+\phi_\lambda(z)=\frac1{N!}\sum_{w\in S_N}c(w\lambda)e^{(w\lambda,z)},
+\qquad
+c(\mu)=\prod_{i<j}\frac{\mu_i-\mu_j+k}{\mu_i-\mu_j}.
+\tag{D.1}
+\]
+
+Assume the distinct cluster momenta \(\nu_j\) are pairwise different.
+All entries of \(\lambda\) are then distinct. A coefficient
+\(c(w\lambda)\) is nonzero precisely when the entries of each individual
+cluster appear in increasing real order among the coordinate positions.
+Indeed, if two successive-in-value cluster entries occur in reverse
+order, their difference is \(a=-k\), giving a zero factor. Conversely,
+preserving every successive-in-value order preserves the entire cluster
+order; no remaining within-cluster factor vanishes, and cross-cluster
+differences are nonreal.
+
+Call these permutations \emph{allowed shuffles}. Their number is
+
+\[
+d=\frac{N!}{q_1!\cdots q_r!}.
+\tag{D.2}
+\]
+
+Since the exponential weights in (D.1) are distinct, polynomial
+differential operators separate them by finite interpolation. Hence the
+cyclic Hecke module generated by \(\phi_\lambda\) contains every
+exponential associated with an allowed shuffle.
+
+For an adjacent transposition \(s_i\), the integral-reflection action on
+an exponential is
+
+\[
+Q(s_i,k)e^{(\mu,z)}
+=\frac{k}{\mu_i-\mu_{i+1}}e^{(\mu,z)}
++\left(1-\frac{k}{\mu_i-\mu_{i+1}}\right)e^{(s_i\mu,z)}.
+\tag{D.3}
+\]
+
+If the adjacent entries belong to the same cluster in an allowed
+shuffle, they are successive entries and satisfy
+\(\mu_i-\mu_{i+1}=-a=k\). The second coefficient is zero, so the
+exponential is fixed. If they belong to different clusters, the
+difference has nonzero imaginary part, and the second coefficient is
+nonzero. Thus the span of the allowed exponentials is stable under the
+symmetric-group generators and the polynomial derivatives. It is exactly
+\(U(\lambda,k)\).
+
+Choose the allowed exponential in which each cluster occupies a
+contiguous block. It is fixed by
+
+\[
+W_q=S_{q_1}\times\cdots\times S_{q_r}.
+\]
+
+Every allowed shuffle is reached by successive adjacent exchanges of
+entries belonging to different clusters. Formula (D.3) therefore shows
+that the \(W\)-orbit of this one exponential spans the whole fiber.
+There is a surjective \(W\)-map
+
+\[
+\operatorname{Ind}_{W_q}^{S_N}\mathbf1\longrightarrow U(\lambda,k).
+\]
+
+Both sides have dimension (D.2), so this map is an isomorphism:
+
+\[
+\boxed{U(\lambda,k)|_{S_N}\simeq
+\operatorname{Ind}_{S_{q_1}\times\cdots\times S_{q_r}}^{S_N}\mathbf1.}
+\tag{D.4}
+\]
+
+The propagation map in Section 2 of Heckman--Opdam intertwines
+\(Q(w,k)\) with ordinary coordinate permutation. Consequently (D.4) is
+the ordinary coordinate-permutation representation on the propagated
+module. Its occurrence in the physical spectral embedding is justified
+by Theorem P and Appendix F.
+
+\section{Appendix E. Equivalence of the endpoint family and the sharp
+contact
+bound}\label{appendix-e.-equivalence-of-the-endpoint-family-and-the-sharp-contact-bound}
+
+Assume the scaling-limit theorem has been established: for every
+\(b \in [0,1/2]\), every admissible sequence with \(J_N/N \to  b\), and
+every fixed real \(t\),
+
+\[
+N^{-2}E_{N,J_N}(t\sqrt N)\longrightarrow f_b(t).
+\]
+
+Also use the independently established equality between the
+fixed-population ground energy and the ground energy of total spin
+\(J=(n-m)/2\).
+
+Then the following two statements are equivalent:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For every \(b \in [0,1/2]\), \[
+  \lim_{a\to\infty}\frac{f_b(-a)}{a^2}
+  =-\frac14\left(\frac12-b\right).
+  \tag{E1}
+  \]
+\item
+  For every finite \(n\ge m\ge 0\) and every normalized full-line wave
+  function antisymmetric separately in the two species, \[
+  D[\Psi]^2\leq m T[\Psi].
+  \tag{E2}
+  \]
+\end{enumerate}
+
+It is enough in statement 1 to assume the endpoint for all rational
+values of \(b\) that arise from finite populations.
+
+\subsubsection{Sharp trace inequality implies the endpoint
+family}\label{sharp-trace-inequality-implies-the-endpoint-family}
+
+From (E2), completing the square gives, for every \(a\ge 0\),
+
+\[
+T-aD\geq-\frac{a^2m}{4}.
+\]
+
+The harmonic potential is nonnegative, so after taking \(a\sqrt N\) as
+the physical coupling magnitude,
+
+\[
+\frac{E_{N,J}(-a\sqrt N)}{N^2}
+\geq-\frac{a^2}{4}\frac{m}{N}.
+\]
+
+Take the particle-number limit. The uniform dimer construction (A) gives
+the matching upper bound with an additive constant independent of \(a\).
+Divide by \(a^2\) and send \(a\) to infinity. This proves (E1),
+including \(b=1/2\), where both sides of the normalized endpoint are
+zero.
+
+\subsubsection{Endpoint family implies the sharp finite-system
+bound}\label{endpoint-family-implies-the-sharp-finite-system-bound}
+
+Suppose the full-line sharp coupling-one bound fails for some finite
+populations \(n\ge m\ge 1\). Put \(q=n+m\). There is a normalized state
+with
+
+\[
+e:=T[\Psi]-D[\Psi]<-m/4.
+\tag{E3}
+\]
+
+The strict inequality persists after compact approximation preserving
+separate antisymmetry. Such approximation is legitimate because the
+contact traces are continuous in the \(H^1\) form norm. Thus assume
+\(\Psi\) is supported in \([-R,R]^q\) for some finite \(R\).
+
+Fix \(a>2R\). For each positive integer \(K\), put \(N=Kq\) and
+introduce the microscopic coordinate
+
+\[
+z=\sqrt N\,x.
+\]
+
+The physical harmonic Hamiltonian with coupling \(-a\sqrt N\) is
+unitarily equivalent to \(N\) times
+
+\[
+\mathcal K_{N,a}
+=-\frac12\sum_{i=1}^N\partial_{z_i}^2
+-a\sum_{i<j}\delta(z_i-z_j)
++\frac1{2N^2}\sum_{i=1}^Nz_i^2.
+\tag{E4}
+\]
+
+Scale the compact counterexample by \(a\):
+
+\[
+\Psi_a(z_1,\ldots,z_q)=a^{q/2}\Psi(az_1,\ldots,az_q).
+\]
+
+It is supported in \([-R/a,R/a]^q\), and its homogeneous expectation at
+coupling \(-a\) is exactly \(a^2e\), since kinetic energy scales by
+\(a^2\) and contact expectation scales by \(a\).
+
+Take \(K\) translates of this state centered at
+
+\[
+c_j=j-(K+1)/2,\qquad j=1,\ldots,K.
+\]
+
+Their one-particle supports lie in disjoint unit cells because
+\(R/a<1/2\). Form the normalized fermionic product, antisymmetrizing
+separately in all majority and all minority coordinates. Disjoint
+supports make the homogeneous energy additive and eliminate intercell
+contact terms. The trial state has populations \((Kn,Km)\) and
+homogeneous energy \(K a^2e\).
+
+This trial need not itself have a definite total spin. That causes no
+difficulty: the minimum in its population sector equals the requested
+total-spin ground energy at
+
+\[
+J_N=K(n-m)/2,
+\qquad b=\frac{n-m}{2q}.
+\]
+
+Every coordinate in the trial satisfies
+
+\[
+|z_i|\leq (K-1)/2+R/a\leq K/2.
+\]
+
+Therefore the expectation of the last term in (E4) is at most
+
+\[
+\frac{N(K/2)^2}{2N^2}=\frac{K^2}{8N}.
+\]
+
+After recalling that physical energy divided by \(N^2\) equals the
+energy of \(\mathcal K_{N,a}\) divided by \(N\), the variational
+principle gives the exact uniform estimate
+
+\[
+\frac{E_{N,J_N}(-a\sqrt N)}{N^2}
+\leq\frac{a^2e}{q}+\frac1{8q^2}.
+\tag{E5}
+\]
+
+First send \(K\) to infinity at the fixed value of \(a\). The
+established scaling-limit theorem yields
+
+\[
+f_b(-a)\leq\frac{a^2e}{q}+\frac1{8q^2}.
+\]
+
+Now send \(a\) to infinity. This implies
+
+\[
+\limsup_{a\to\infty}\frac{f_b(-a)}{a^2}\leq\frac eq
+<-\frac{m}{4q}.
+\]
+
+But \(1/2-b=m/q\), so this contradicts (E1). Hence the coupling-one
+sharp inequality \(T-D\ge -m/4\) holds for every finite pair of
+populations.
+
+Finally, the coupling-one statement is equivalent to the trace
+inequality (E2). If a normalized state violated (E2), then \(T>0\) and
+its dilation by
+
+\[
+s=\frac{D}{2T}
+\]
+
+would have coupling-one energy
+
+\[
+s^2T-sD=-\frac{D^2}{4T}<-\frac m4,
+\]
+
+which is impossible. The case \(m=0\) is trivial because \(D=0\).
+
+This equivalence is established independently of the spectral
+construction. The sharp finite-system inequality is proved by Theorem P
+and the finite-group projection; the uniform endpoint follows from its
+combination with the disjoint-dimer upper bound. Thus both equivalent
+assertions are established without an additional physical spectral
+hypothesis.
+
+\section{Appendix F. Physical spectral support for the attractive type-A
+contact
+Hamiltonian}\label{appendix-f.-physical-spectral-support-for-the-attractive-type-a-contact-hamiltonian}
+
+The spectral input from {[}4{]} used in this appendix is the invariant
+positive isometry of Theorem 1.5 and Remark 3.21, with the type-A
+residual-space classification in Proposition 4.1. We also use the
+algebraic integral-reflection representation, propagation map, and
+uniqueness of the spherical generalized eigenfunction in {[}4, Theorem
+1.2 and Section 2{]}. The passage from these invariant and algebraic
+statements to the full physical Hilbert space is proved below.
+Surjectivity of the invariant isometry and completeness of a
+nonsymmetric Bethe ansatz are not assumed.
+
+\subsection{F.1. Notation and spectral
+theorem}\label{f.1.-notation-and-spectral-theorem}
+
+Fix \(N\ge1\). Let \(e_1,\ldots,e_N\) be the standard basis, and set
+
+\[
+\mathcal H=L^2(\mathbb R^N),\qquad
+W=S_N,\qquad
+R_+=\{e_i-e_j:1\le i<j\le N\},
+\]
+
+and let the positive chamber be
+
+\[
+C_+=\{x_1>x_2>\cdots>x_N\}.
+\]
+
+For \(\alpha\in R_+\), write \(r_\alpha\) for reflection in
+\(\alpha^\perp\), and set \(s_i=r_{e_i-e_{i+1}}\). We use \(\alpha>0\)
+as shorthand for \(\alpha\in R_+\). Coordinate permutations act by
+
+\[
+(w u)(x)=u(w^{-1}x).
+\]
+
+For real \(k\), let \(\mathscr H_k\) be the selfadjoint operator
+associated with the closed form
+
+\[
+q_k[u]=\sum_{i=1}^N\|\partial_i u\|_2^2
+       +2k\sum_{i<j}\int\delta(x_i-x_j)|u(x)|^2\,dx,
+\qquad D(q_k)=H^1(\mathbb R^N).
+\tag{F.1}
+\]
+
+The delta terms are trace forms, with the normalization
+
+\[
+\int\delta(\alpha\cdot x)|u(x)|^2\,dx
+=|\alpha|^{-1}\int_{\alpha^\perp}|\operatorname{Tr}u|^2\,d\sigma.
+\]
+
+Here \(d\sigma\) is Euclidean surface measure. The standard
+finite-family trace estimate makes this form closed and semibounded. In
+particular, for a suitable finite \(c\),
+
+\[
+q_k[u]+c\|u\|_2^2\asymp\|u\|_{H^1}^2.
+\tag{F.2}
+\]
+
+Constants in the analytic construction may depend on the fixed \(N\) and
+\(k\).
+
+Let \(\mathcal P=\mathbb C[\zeta_1,\ldots,\zeta_N]\), and write
+\(p(\partial)=p(\partial_1,\ldots,\partial_N)\). The type-A graded Hecke
+algebra \(\mathbb H_k\) is generated by \(\mathcal P\) and \(W\), with
+the cross relations represented in (F.13) below; its center is
+\(\mathcal P^W\) {[}4, Section 2{]}. Its integral-reflection realization
+has polynomial generators acting by derivatives and simple reflections
+acting by
+
+\[
+(Q(s_i,k)f)(x)
+=f(s_i x)+k\int_0^{x_i-x_{i+1}}
+f\bigl(x-t(e_i-e_{i+1})\bigr)\,dt.
+\tag{F.3}
+\]
+
+These operators extend to the representation \(Q(w,k)\) of \(W\)
+described in {[}4, Section 2{]}.
+
+For \(\lambda\in\mathbb C^N\), set
+
+\[
+E(\lambda)=
+\{f\in C^\infty(\mathbb R^N):
+p(\partial)f=p(\lambda)f\text{ for every }p\in\mathcal P^W\}.
+\tag{F.4}
+\]
+
+This is the finite-dimensional exponential-polynomial eigenspace of
+{[}4, Section 2{]}. Let \(U(\lambda,k)\) be the submodule generated by
+its \(Q(W)\)-invariant vector normalized to have value one at the
+origin. Its irreducibility and uniqueness as a submodule are recalled
+with proof in Section F.9.
+
+\textbf{Theorem F.1 (Physical spectral support).} Let \(k=-a<0\). For
+each partition \(q=(q_1,\ldots,q_r)\) of \(N\) and
+\(\nu\in\mathbb R^r\), arrange the parameter \(\lambda(q,\nu)\) in
+consecutive blocks as
+
+\[
+\lambda_{j,s}=i\nu_j+a\left(s-\frac{q_j+1}{2}\right),
+\qquad
+s=1,\ldots,q_j,
+\qquad
+\sum_j q_j=N.
+\tag{F.5}
+\]
+
+There exist nonnegative Borel measures \(\mu_q\), measurable Hilbert
+multiplicity spaces \(\mathcal M_{q,\nu}\), and a \(W\)-equivariant
+isometry
+
+\[
+\mathcal U:\mathcal H\longrightarrow
+\bigoplus_q\int_{\mathbb R^r}^{\oplus}
+\bigl(U(\lambda(q,\nu),k)\otimes\mathcal M_{q,\nu}\bigr)
+\,d\mu_q(\nu).
+\tag{F.6}
+\]
+
+The action on \(\mathcal H\) is ordinary coordinate permutation, and the
+action on each multiplicity space is trivial. The occurring
+\(U\)-modules carry positive inner products inherited from the physical
+representation. The energy multiplier is
+
+\[
+\varepsilon(q,\nu)
+=-\sum_i\lambda_i^2
+=\sum_j q_j\nu_j^2
+-\frac{a^2}{12}\sum_jq_j(q_j^2-1).
+\tag{F.7}
+\]
+
+For every Borel set \(I\subset\mathbb R\),
+
+\[
+\mathcal U\mathbf1_I(\mathscr H_k)
+=M_{\mathbf1_{\{\varepsilon(q,\nu)\in I\}}}\mathcal U,
+\tag{F.8}
+\]
+
+where \(M_f\) denotes multiplication by \(f\) on the direct integral.
+The theorem specifies the support and representation types needed for
+form inequalities; no exact multiplicity formula is required.
+
+\textbf{Proof.} Sections F.2--F.6 construct the physical Hecke
+representation and prove its spherical cyclicity for real \(k\).
+Sections F.7--F.9 use the attractive invariant isometry to identify its
+spectral support and irreducible factors.
+
+\subsection{F.2. The physical first-order
+operators}\label{f.2.-the-physical-first-order-operators}
+
+For \(\xi\in\mathbb R^N\), write
+
+\[
+\chi_\alpha(x)=\mathbf 1_{\{\alpha\cdot x<0\}},
+\qquad
+B_\xi=k\sum_{\alpha\in R_+}(\xi,\alpha)\chi_\alpha r_\alpha,
+\qquad
+D_\xi=\partial_\xi+B_\xi.
+\tag{F.9}
+\]
+
+All roots have squared length two. Every \(B_\xi\) is bounded on
+\(\mathcal H\). Define \(D_\xi\) on the full directional Sobolev domain
+of \(\partial_\xi\). It is closed and generates a strongly continuous
+group by the bounded-perturbation theorem. For the coordinate
+directions, abbreviate \(D_i=D_{e_i}\) and \(B_i=B_{e_i}\). Their common
+first domain is exactly
+
+\[
+\bigcap_iD(D_i)=H^1(\mathbb R^N).
+\tag{F.10}
+\]
+
+The graph norm on this intersection is equivalent to the usual \(H^1\)
+norm.
+
+The conjugation identity preceding {[}4, Theorem 2.4{]}, substituted
+into the propagation formula {[}4, equation (2.6){]}, gives (F.9). Thus
+these operators act on propagated generalized eigenfunctions as the
+polynomial generators. We establish their Hilbert-space properties
+directly.
+
+Since
+
+\[
+(\chi_\alpha r_\alpha)^*
+=r_\alpha\chi_\alpha
+=(1-\chi_\alpha)r_\alpha,
+\]
+
+one has, with equality of domains,
+
+\[
+D_\xi^*=-D_\xi+C_\xi,
+\qquad
+C_\xi=k\sum_{\alpha>0}(\xi,\alpha)r_\alpha.
+\tag{F.11}
+\]
+
+Equivalently, if \(w_0\) reverses the coordinates,
+
+\[
+D_\xi^*=-w_0D_{w_0\xi}w_0.
+\tag{F.12}
+\]
+
+This follows directly by conjugating the step coefficients, because
+\(w_0\) takes every positive root to a negative root.
+
+The simple-reflection cross relations hold on \(H^1\):
+
+\[
+s_iD_\xi-D_{s_i\xi}s_i=k(\xi,e_i-e_{i+1})I.
+\tag{F.13}
+\]
+
+To check (F.13), the ordinary derivative terms cancel. The simple
+reflection permutes the positive roots other than its own root; those
+terms also cancel. For the remaining root, the two indicators add to
+one. Thus the ordinary permutations and the \(D_i\) realize the graded
+Hecke relations once the commutation of the \(D_i\) has been
+established.
+
+\subsection{F.3. Commuting closed
+generators}\label{f.3.-commuting-closed-generators}
+
+\subsubsection{F.3.1. The bounded step
+terms}\label{f.3.1.-the-bounded-step-terms}
+
+The relevant bounded identities are
+
+\[
+[B_i,B_j]=0,
+\qquad
+\sum_iB_i^2=0.
+\tag{F.14}
+\]
+
+Here is an elementary type-A verification. Disjoint transpositions
+commute and preserve each other's step coefficients. A single root
+contributes zero to a square because
+
+\[
+(\chi_\alpha r_\alpha)^2
+=\chi_\alpha(1-\chi_\alpha)I=0.
+\]
+
+It remains to check each triple \(i<j<l\). Put
+
+\[
+\alpha=e_i-e_j,\quad\beta=e_j-e_l,\quad\gamma=e_i-e_l,
+\quad
+A=\chi_\alpha r_\alpha,\quad
+B=\chi_\beta r_\beta,\quad
+C=\chi_\gamma r_\gamma.
+\]
+
+The contributions to \(B_i,B_j,B_l\) are \(k(A+C),k(-A+B),k(-B-C)\). The
+only scalar identity needed is
+
+\[
+\chi_\gamma(\chi_\alpha+\chi_\beta-1)
+=\chi_\alpha\chi_\beta.
+\tag{F.15}
+\]
+
+If both right-side indicators are one, transitivity of the ordering
+gives \(\chi_\gamma=1\); if both are zero it gives \(\chi_\gamma=0\); if
+they differ, both sides of (F.15) vanish. This proves (F.15) away from
+the null set of collision hyperplanes.
+
+The coefficient of one three-cycle in
+
+\[
+[A,B]+[A,C]+[C,B]
+\]
+
+is the left side of (F.15) minus its right side; the other coefficient
+is its negative. This proves the first identity in (F.14). The cross
+terms in
+
+\[
+(A+C)^2+(-A+B)^2+(-B-C)^2
+\]
+
+give the same identity, proving the second. This proves (F.14) as
+bounded-operator identities on \(L^2\).
+
+\subsubsection{F.3.2. Smooth
+approximation}\label{f.3.2.-smooth-approximation}
+
+Choose smooth functions \(0\le\chi^\epsilon\le1\) converging pointwise
+almost everywhere to \(\mathbf1_{(-\infty,0)}\), with each derivative
+bounded for fixed \(\epsilon>0\), and put
+
+\[
+B_i^\epsilon
+=k\sum_{\alpha>0}\alpha_i\chi^\epsilon(\alpha\cdot x)r_\alpha,
+\qquad
+D_i^\epsilon=\partial_i+B_i^\epsilon.
+\tag{F.16}
+\]
+
+Then \(B_i^\epsilon\to B_i\) strongly on \(L^2\), and their operator
+norms are bounded uniformly in \(\epsilon\).
+
+On \(H^2\), the potentially unbounded terms in the commutator cancel
+exactly:
+
+\[
+[D_i^\epsilon,D_j^\epsilon]
+=[B_i^\epsilon,B_j^\epsilon].
+\tag{F.17}
+\]
+
+For completeness, differentiating a single reflected term gives
+
+\[
+\partial_i(\chi(\alpha\cdot x)r_\alpha u)
+=\alpha_i\chi'(\alpha\cdot x)r_\alpha u
+ +\chi(\alpha\cdot x)r_\alpha\partial_{r_\alpha e_i}u.
+\]
+
+In the difference with \(i,j\) exchanged, the coefficient of \(\chi'\)
+is \(\alpha_i\alpha_j-\alpha_j\alpha_i=0\). The remaining reflected
+derivative coefficient is zero because
+
+\[
+r_\alpha e_i-e_i=-\alpha_i\alpha,
+\qquad
+\alpha_j(r_\alpha e_i-e_i)
+-\alpha_i(r_\alpha e_j-e_j)=0.
+\]
+
+Consequently the commutators in (F.17) are uniformly bounded on \(L^2\)
+and converge strongly to zero by (F.14). The strong convergence suffices
+for the argument below.
+
+\subsubsection{F.3.3. The limiting
+groups}\label{f.3.3.-the-limiting-groups}
+
+Let \(T_i^\epsilon(t)=e^{tD_i^\epsilon}\) and \(T_i(t)=e^{tD_i}\).
+Bounded perturbation gives, uniformly in \(\epsilon\),
+
+\[
+\|T_i^\epsilon(t)\|,\ \|T_i(t)\|\le e^{b|t|}
+\tag{F.18}
+\]
+
+for a finite \(b\). The usual variation-of-constants identity, strong
+convergence of the bounded perturbations, and uniform boundedness imply
+
+\[
+T_i^\epsilon(t)u\longrightarrow T_i(t)u
+\]
+
+uniformly on compact \(t\)-intervals, for every \(u\in L^2\). One can
+see the uniformity directly by observing that a strongly convergent
+uniformly bounded family converges uniformly on each compact subset of
+\(L^2\), and that \(\{T_i(s)u:|s|\le T\}\) is compact.
+
+For fixed \(\epsilon\), smooth bounded coefficients imply that
+\(T_i^\epsilon(t)\) preserves every integer Sobolev space.
+Differentiating on \(H^2\), and then extending to \(H^1\), gives
+
+\[
+D_j^\epsilon T_i^\epsilon(t)u
+=T_i^\epsilon(t)D_j^\epsilon u
+ +\int_0^t T_i^\epsilon(t-s)
+    [D_j^\epsilon,D_i^\epsilon]
+    T_i^\epsilon(s)u\,ds.
+\tag{F.19}
+\]
+
+The integral tends to zero strongly. Indeed its middle factor is
+uniformly bounded and strongly tends to zero; the groups have the
+uniform bound (F.18) and converge uniformly on compact time intervals.
+Dominated convergence, or uniform convergence on the compact limiting
+group orbit, applies. No uniform Sobolev bound on the smooth coefficient
+approximations is being assumed.
+
+For \(u\in H^1\), the right side of (F.19) therefore converges to
+\(T_i(t)D_j u\). At the same time,
+
+\[
+\partial_jT_i^\epsilon(t)u
+=D_j^\epsilon T_i^\epsilon(t)u
+ -B_j^\epsilon T_i^\epsilon(t)u
+\]
+
+converges in \(L^2\). Closedness of the ordinary derivative proves
+
+\[
+T_i(t)u\in H^1,
+\qquad
+D_jT_i(t)u=T_i(t)D_j u.
+\tag{F.20}
+\]
+
+Since \(H^1\) is a graph core for each directional operator \(D_j\),
+(F.20) extends to its entire domain. A bounded operator preserving a
+generator's domain and commuting with that generator commutes with its
+strongly continuous group. Hence
+
+\[
+T_i(t)T_j(s)=T_j(s)T_i(t)
+\qquad(s,t\in\mathbb R).
+\tag{F.21}
+\]
+
+Hence the closed generators have pairwise commuting strongly continuous
+groups.
+
+\subsection{F.4. Identification of the physical
+Hamiltonian}\label{f.4.-identification-of-the-physical-hamiltonian}
+
+Define the joint strongly continuous group representation
+
+\[
+G(t)=T_1(t_1)\cdots T_N(t_N),
+\qquad
+\|G(t)\|\le e^{b\sum_i|t_i|}.
+\tag{F.22}
+\]
+
+Let \(\mathcal D_\infty\) be the common smooth domain, consisting of
+vectors on which every finite product of the \(D_i\) is defined. For a
+multiindex \(\alpha\in\mathbb N_0^N\), write
+\(D^\alpha=D_1^{\alpha_1}\cdots D_N^{\alpha_N}\). The domain
+\(\mathcal D_\infty\) is dense: for \(\rho\in C_c^\infty(\mathbb R^N)\),
+the Bochner convolution
+
+\[
+G(\rho)u=\int\rho(t)G(t)u\,dt
+\tag{F.23}
+\]
+
+is a common smooth vector, with
+
+\[
+D^\alpha G(\rho)u
+=(-1)^{|\alpha|}\int(\partial^\alpha\rho)(t)G(t)u\,dt.
+\tag{F.24}
+\]
+
+For \(s>0\), let
+
+\[
+S_su=(4\pi s)^{-N/2}
+\int_{\mathbb R^N}e^{-|t|^2/(4s)}G(t)u\,dt.
+\tag{F.25}
+\]
+
+The exponential bound on \(G\) permits every derivative and convolution
+operation here. The Gaussian convolution identity proves
+\(S_sS_r=S_{s+r}\), and the approximate-identity argument proves
+\(S_su\to u\) in \(L^2\) as \(s\downarrow0\). Gaussian differentiation
+and (F.24) give
+
+\[
+S_su\in\bigcap_\alpha D(D^\alpha),
+\qquad
+\frac{d}{ds}S_su=\sum_iD_i^2S_su.
+\tag{F.26}
+\]
+
+Its identification with the physical semigroup follows from the
+quadratic form.
+
+For every \(u\in H^1\), the following identity holds distributionally,
+with the left side interpreted as
+\(\sum_i[\partial_i(D_i u)+B_iD_i u]\):
+
+\[
+\sum_iD_i^2u
+=\Delta u-2k\sum_{\alpha>0}\delta(\alpha\cdot x)u.
+\tag{F.27}
+\]
+
+To verify it, the first derivative terms cancel since
+\(r_\alpha\alpha=-\alpha\). The distributional derivative of the step
+function contributes
+
+\[
+k\sum_i\alpha_i\partial_i\chi_\alpha
+=-k|\alpha|^2\delta(\alpha\cdot x)
+=-2k\delta(\alpha\cdot x).
+\]
+
+The reflection acts trivially on the trace at its own hyperplane. The
+remaining quadratic bounded term is zero by \(\sum_iB_i^2=0\). The
+Sobolev product and trace identities used here hold for \(H^1\)
+functions by approximation.
+
+Now put \(v=S_su\). Then \(v\in H^1\) and \(\sum_iD_i^2v\in L^2\).
+Equation (F.27), tested first on compact smooth functions and then
+extended by \(H^1\) density, gives
+
+\[
+q_k[v,h]
+=\left\langle-\sum_iD_i^2v,h\right\rangle
+\qquad(h\in H^1).
+\tag{F.28}
+\]
+
+The representation theorem for the closed form therefore gives
+
+\[
+S_su\in D(\mathscr H_k),
+\qquad
+\mathscr H_kS_su=-\frac{d}{ds}S_su.
+\tag{F.29}
+\]
+
+Uniqueness of the strong solution of the semibounded selfadjoint heat
+equation, with \(S_su\to u\), yields
+
+\[
+S_s=e^{-s\mathscr H_k}.
+\tag{F.30}
+\]
+
+Thus the semigroup constructed from the joint group is the semigroup of
+the specified contact-form operator.
+
+Since \(G(t)\) commutes with the Gaussian averages, it commutes with
+\(e^{-s\mathscr H_k}\), and hence with every spectral projection of
+\(\mathscr H_k\). Therefore every \(D_i\) commutes with those
+projections on its domain.
+
+\subsection{F.5. Analytic chamber germs on energy
+bands}\label{f.5.-analytic-chamber-germs-on-energy-bands}
+
+Choose \(c_0\ge0\) with \(\mathscr H_k\ge-c_0\), and let
+
+\[
+P_E=\mathbf1_{[-c_0,E]}(\mathscr H_k),
+\qquad
+\mathcal H_E=P_E\mathcal H.
+\tag{F.31}
+\]
+
+The form estimate (F.2) implies \(\mathcal H_E\subset H^1\) and
+
+\[
+\|D_i u\|_2\le M_E\|u\|_2
+\qquad(u\in\mathcal H_E).
+\tag{F.32}
+\]
+
+The \(D_i\) preserve \(\mathcal H_E\), so each is bounded there.
+Ordinary permutations preserve the band because they preserve the form.
+Equations (F.11)--(F.13) and (F.21) give a bounded star-representation
+of the graded Hecke algebra on every \(\mathcal H_E\).
+
+On \(C_+\), every step coefficient is zero. Consequently, for a
+multiindex \(\alpha\) and \(u\in\mathcal H_E\),
+
+\[
+\partial^\alpha(u|_{C_+})=(D^\alpha u)|_{C_+},
+\qquad
+\|\partial^\alpha u\|_{L^2(C_+)}
+\le M_E^{|\alpha|}\|u\|_2.
+\tag{F.33}
+\]
+
+Repeated differentiation is legitimate because every \(D\)-monomial
+remains in the same band and therefore in \(H^1\).
+
+The same conclusion on every other chamber follows by applying (F.33) to
+\(wu\). Fix an integer \(r>N/2\), and apply a Sobolev extension and
+embedding theorem on the fixed bounded Lipschitz domain
+\(C_+\cap B(0,2)\). Applying it to each \(\partial^\alpha u\), with the
+same extension and embedding order \(r\), gives
+
+\[
+\sup_{\overline{C_+}\cap B(0,1)}|\partial^\alpha u|
+\le C_E\max(1,M_E)^{|\alpha|}\|u\|_2.
+\tag{F.34}
+\]
+
+Constants in (F.34) are independent of \(\alpha\). The same reasoning
+applies on every fixed bounded portion of a chamber. Taylor's theorem
+now shows that \(u|_{C_+}\) has an analytic germ at the chamber vertex
+and is real analytic on the chamber. These local germs and analytic
+continuation in the connected chamber will be used below.
+
+Every band vector has a continuous representative up to each chamber
+face. Its global \(H^1\) membership forces its two traces to agree
+almost everywhere on an adjacent face. Those traces are continuous, so
+they agree everywhere on that face and, by continuity, also at the
+vertex. Thus all chambers give the same value \(u(0)\). This reasoning
+also applies to every \(D^\alpha wu\), since it remains in the band.
+
+In particular, if
+
+\[
+e=|W|^{-1}\sum_{w\in W}w,
+\]
+
+then
+
+\[
+(ev)(0)=v(0)
+\qquad(v\in\mathcal H_E).
+\tag{F.35}
+\]
+
+\subsection{F.6. Spherical cyclicity}\label{f.6.-spherical-cyclicity}
+
+Let \(\mathcal M_E\) be the closed subspace of \(\mathcal H_E\)
+generated by applying the Hecke algebra to \(e\mathcal H_E\). Since this
+is a bounded star-representation, \(\mathcal M_E\) and its orthogonal
+complement \(\mathcal K_E\) reduce every Hecke operator. Also
+\(e\mathcal K_E=0\).
+
+Take \(u\in\mathcal K_E\). For every polynomial \(p\) and every
+\(w\in W\),
+
+\[
+e\,p(D)wu=0.
+\tag{F.36}
+\]
+
+Evaluate at the common chamber vertex and use (F.35):
+
+\[
+(p(D)wu)(0)=0.
+\tag{F.37}
+\]
+
+On \(C_+\), these values equal \((p(\partial)(wu))(0)\). Taking \(p\) to
+be each monomial shows that every chamber Taylor coefficient vanishes.
+The analytic germ of \(wu\) therefore vanishes near the vertex; analytic
+continuation makes it vanish on all of \(C_+\). As \(w\) runs over
+\(W\), this proves \(u=0\) on every chamber. Thus
+
+\[
+\mathcal H_E
+=\overline{\operatorname{span}\{h v:h\in\mathbb H_k,\ v\in e\mathcal H_E\}}.
+\tag{F.38}
+\]
+
+Thus the invariant subspace is cyclic for the physical Hecke
+representation on each energy band.
+
+\subsection{F.7. Common cores and the invariant spectral
+intertwiner}\label{f.7.-common-cores-and-the-invariant-spectral-intertwiner}
+
+We next construct common graph cores and prove spectral intertwining for
+the closed central operators.
+
+\subsubsection{F.7.1. Compactly supported common smooth
+vectors}\label{f.7.1.-compactly-supported-common-smooth-vectors}
+
+The group \(T_i(t)\) has finite propagation in Euclidean radius:
+
+\[
+\operatorname{supp}(u)\subset B(0,R)
+\quad\Longrightarrow\quad
+\operatorname{supp}(T_i(t)u)\subset B(0,R+|t|).
+\tag{F.39}
+\]
+
+Indeed the Dyson expansion relative to ordinary translations consists of
+translations whose total elapsed length is \(|t|\), interspersed with
+bounded reflection terms. Reflections preserve Euclidean radius. Each
+term has the stated support, and the Dyson series converges in \(L^2\).
+Negative times follow by applying the same argument to \(-D_i\).
+
+Thus \(G(\rho)u\) in (F.23) has compact support whenever both \(\rho\)
+and \(u\) do. By (F.24) it is a common smooth vector. Denote the linear
+space of all such vectors by \(\mathcal C\). The Hecke relations show
+that \(W\) preserves the common smooth domain; it also preserves compact
+support. If necessary, replace \(\mathcal C\) by its finite \(W\)-span.
+Its spherical average is therefore a compact common smooth subspace.
+
+\subsubsection{F.7.2. Global selfadjoint central
+operators}\label{f.7.2.-global-selfadjoint-central-operators}
+
+Let \(p\) be a real homogeneous \(W\)-invariant polynomial of degree
+\(d\). On every energy band, \(p(D)\) is bounded and
+
+\[
+p(D)^*=(-1)^d p(D).
+\tag{F.40}
+\]
+
+Equation (F.40) follows from (F.12), the commutativity of the \(D_i\),
+and \(W\)-invariance of \(p\). To construct the global operators
+explicitly, partition the energy axis into bounded strips:
+
+\[
+I_\ell=[-c_0+\ell,-c_0+\ell+1),\qquad
+Q_\ell=\mathbf1_{I_\ell}(\mathscr H_k),\qquad
+\mathcal K_\ell=Q_\ell\mathcal H,\qquad \ell\in\mathbb N_0.
+\tag{F.41}
+\]
+
+Then \(\mathcal H=\bigoplus_{\ell\ge0}\mathcal K_\ell\), and each strip
+reduces the Hecke action. On \(\mathcal K_\ell\), the operator
+\(A_{p,\ell}=i^dp(D)|_{\mathcal K_\ell}\) is bounded and selfadjoint by
+(F.40). Define
+
+\[
+\begin{aligned}
+A_p&=\bigoplus_{\ell\ge0}A_{p,\ell},\\
+D(A_p)&=\left\{u\in\mathcal H:
+\sum_{\ell\ge0}\|A_{p,\ell}Q_\ell u\|_2^2<\infty\right\},\\
+A_pu&=\sum_{\ell\ge0}A_{p,\ell}Q_\ell u.
+\end{aligned}
+\tag{F.42}
+\]
+
+This orthogonal sum is selfadjoint. The bounded central operators
+commute on every common strip, so the global \(A_p\) strongly commute
+with each other and with \(\mathscr H_k\). Each \(G(t)\) also commutes
+with \(A_p\) on its domain, because it reduces every strip and commutes
+there with the polynomial action.
+
+For \(v\in\mathcal D_\infty\), this realization agrees with the
+polynomial differential-reflection action. Indeed the energy projections
+commute with every closed generator and hence with its products on their
+domains, so
+
+\[
+A_pP_Ev=i^dp(D)P_Ev=i^dP_Ep(D)v.
+\tag{F.43}
+\]
+
+The right side converges in \(L^2\) as \(E\to\infty\), while
+\(P_Ev\to v\). Closedness gives \(v\in D(A_p)\) and \(A_pv=i^dp(D)v\).
+Therefore polynomial differentiation of a group-convolution kernel
+computes the closed operator \(A_pG(\rho)\).
+
+The space \(\mathcal C\) is a graph core for each \(A_p\). For
+\(u\in D(A_p)\), approximate the identity by compactly supported
+group-convolution kernels \(\rho_\epsilon\). The bounded operators
+\(G(\rho_\epsilon)\) commute with \(A_p\), and
+
+\[
+G(\rho_\epsilon)u\to u,
+\qquad
+A_pG(\rho_\epsilon)u
+=G(\rho_\epsilon)A_pu\to A_pu.
+\tag{F.44}
+\]
+
+For fixed \(\epsilon\), both \(G(\rho_\epsilon)\) and
+\(A_pG(\rho_\epsilon)\) are bounded on \(L^2\); the latter follows by
+moving the polynomial derivatives to the convolution kernel as in
+(F.24). Approximate \(u\) in \(L^2\) by compactly supported inputs and
+then apply \(G(\rho_\epsilon)\). This gives graph approximation by
+compact common smooth vectors. Averaging by \(e\) proves the same core
+assertion for the spherical restriction of \(A_p\).
+
+\subsubsection{F.7.3. Intertwining the invariant
+isometry}\label{f.7.3.-intertwining-the-invariant-isometry}
+
+Put \(u_0=N^{-1/2}(1,\ldots,1)\) and \(X_0=u_0^\perp\). The root system
+is essential on \(X_0\); the remaining coordinate \(y=(x,u_0)\) is free:
+
+\[
+\mathbb R^N=X_0\oplus\mathbb R u_0,\qquad
+\mathscr H_k=\mathscr H_{k,0}\otimes I+I\otimes(-\partial_y^2).
+\tag{F.45}
+\]
+
+Here \(\mathscr H_{k,0}\) is the relative contact-form operator on
+\(L^2(X_0)\), and the tensor identity uses
+\(L^2(\mathbb R^N)=L^2(X_0)\otimes L^2(\mathbb R_y)\). Apply {[}4,
+Theorem 1.5 and Remark 3.21{]} on \(X_0\), and tensor its invariant
+isometry with the ordinary Fourier isometry in the free center-of-mass
+coordinate. With the kernel \(e^{-i\eta y}\), the latter uses measure
+\(d\eta/(2\pi)\). If \(\phi_0\) is the relative invariant generalized
+eigenfunction normalized at the origin, its full-space counterpart is
+
+\[
+\phi(\lambda_0+i\eta u_0,k;x_0+yu_0)
+=e^{i\eta y}\phi_0(\lambda_0,k;x_0),
+\qquad \lambda_0\in(X_0)_{\mathbb C}.
+\]
+
+Thus the essential-root-space result in {[}4{]} gives the following
+invariant isometry on the full physical space. For \(N=1\), this is
+simply the ordinary Fourier isometry.
+
+Denote this invariant isometry by
+
+\[
+\mathcal F_0:\mathcal H^W
+\longrightarrow L^2(\Lambda,\nu_P)^W,
+\tag{F.46}
+\]
+
+where \(\Lambda\) is the finite union of the type-A residual parameter
+spaces in (F.5), and \(\nu_P\) denotes the corresponding positive
+residual measure, including the free Fourier factor. The relative
+constraint on the sum of the string centers is removed by the free
+center-of-mass parameter. The transform has the following kernel on
+compactly supported vectors:
+
+\[
+(\mathcal F_0u)(\lambda)
+=\int u(x)\phi(-\lambda,k;x)\,dx.
+\tag{F.47}
+\]
+
+Formula (F.47) continues to hold for any compactly supported \(L^2\)
+spherical vector: approximate it in \(L^2\), with a fixed bounded
+support, by the compact smooth functions away from the walls used in the
+original transform. The integral converges pointwise because the kernel
+is bounded on that fixed compact set; the isometry gives convergence in
+spectral \(L^2\), identifying the two almost everywhere.
+
+The propagated spherical generalized eigenfunction and all its
+\(D\)-derivatives are globally \(H^1_{\mathrm{loc}}\), and, for every
+\(p\in\mathcal P^W\),
+
+\[
+p(D)\phi(\lambda,k;\cdot)
+=p(\lambda)\phi(\lambda,k;\cdot).
+\tag{F.48}
+\]
+
+This is the algebraic propagation identity of {[}4, Section 2{]}. To
+check the stated local Sobolev property directly, propagation gives
+finitely many analytic chamber pieces with matching boundary values;
+their first derivatives are locally bounded on each closed chamber
+piece, so the resulting continuous function is globally
+\(H^1_{\mathrm{loc}}\). Applying a polynomial generator before
+propagation proves the same property for every \(D\)-derivative. Now let
+\(p\in\mathcal P^W\) be real and homogeneous of degree \(d\). Because
+vectors in \(e\mathcal C\) have compact support and all required
+first-order domains, repeated integration by parts using (F.11) is
+legitimate against (F.48). The formal transpose of \(p(D)\) is
+\((-1)^dp(D)\), and all boundary terms cancel. Hence
+
+\[
+\mathcal F_0(p(D)u)(\lambda)
+=p(\lambda)\mathcal F_0u(\lambda),
+\qquad u\in e\mathcal C.
+\tag{F.49}
+\]
+
+On the type-A residual support,
+
+\[
+-\overline\lambda\in W\lambda.
+\tag{F.50}
+\]
+
+Indeed reversal inside each centered string proves (F.50). Thus
+\(i^dp(\lambda)\) is real. Multiplication by this function is
+selfadjoint in the target of (F.46).
+
+Use the graph core from Section F.7.2 and closedness to extend (F.49) to
+
+\[
+\mathcal F_0 A_p\subset M_{i^dp(\lambda)}\mathcal F_0.
+\tag{F.51}
+\]
+
+For a selfadjoint source operator and a selfadjoint target multiplier,
+an isometry satisfying (F.51) intertwines their resolvents at every
+nonreal point. Applying (F.51) to \((A_p-z)^{-1}u\) gives directly
+
+\[
+\mathcal F_0(A_p-z)^{-1}
+=(M_{i^dp(\lambda)}-z)^{-1}\mathcal F_0.
+\tag{F.52}
+\]
+
+Both signs of the imaginary part are available. Hence the isometry's
+range is reducing for each multiplier, and the isometry intertwines the
+joint central spectral measures.
+
+\subsection{F.8. The full physical central
+support}\label{f.8.-the-full-physical-central-support}
+
+Choose the elementary symmetric polynomials \(p_1,\ldots,p_N\) as
+generators of \(\mathcal P^W\), with \(\deg p_j=j\), and use the joint
+selfadjoint center coordinates
+
+\[
+z_j=i^jp_j(\lambda).
+\tag{F.53}
+\]
+
+On an energy band, the operators \(A_{p_j}\) are bounded commuting
+selfadjoint operators. Their joint spectral projections commute with
+every \(D_i\) and every \(w\in W\).
+
+By (F.52), the spherical joint spectral measure is supported on the
+image of \(\Lambda\) under (F.53). This image is a Borel set: there are
+finitely many residual affine subspaces, and the elementary symmetric
+invariant map is proper, since bounded polynomial coefficients bound all
+polynomial roots. If \(Q\) is any joint spectral projection on the
+complementary set, then \(Qe=0\). Since \(Q\) commutes with the whole
+Hecke representation, the cyclicity identity (F.38) implies \(Q=0\). The
+full physical joint spectrum is therefore supported on the same residual
+central characters.
+
+The same argument applies to every Borel set of zero spherical central
+measure. Taking countable dense families of spherical vectors and their
+Hecke translates shows that the full physical central measure can be
+chosen absolutely continuous with respect to the pushforward of
+\(\nu_P\).
+
+\subsection{F.9. Identification of the physical
+fibers}\label{f.9.-identification-of-the-physical-fibers}
+
+The joint spectral theorem on each band decomposes the bounded Hecke
+representation over its central characters. Each fiber factors through
+the algebra
+
+\[
+\mathbb H_k\big/\langle p-p(\lambda):p\in \mathcal P^W\rangle.
+\tag{F.54}
+\]
+
+This algebra is finite-dimensional: the polynomial algebra is finite of
+rank \(N!\) over the symmetric polynomial algebra, and the PBW factor
+contributes another \(N!\). Its dimension is at most \((N!)^2\). The
+image of (F.54) in a physical fiber is a finite-dimensional star-algebra
+of bounded operators and hence is a finite-dimensional \(C^*\)-algebra.
+The fiber is therefore an orthogonal sum of finite-dimensional
+irreducible modules, with arbitrary Hilbert multiplicities.
+
+Spherical cyclicity passes to almost every fiber. On a fixed band
+enumerate the PBW monomials as a countable algebraic spanning family
+\(h_1,h_2,\ldots\), using the same symbols for their bounded actions on
+that band. Form the bounded positive decomposable operator
+
+\[
+S=\sum_{j\ge1}\frac{2^{-j}}{1+\|h_j\|^2}\,h_j e h_j^*.
+\tag{F.55}
+\]
+
+Its kernel is the orthogonal complement of the Hecke translates of the
+spherical subspace, and is zero by Section F.6. Functional calculus for
+decomposable positive operators implies that its fiber kernels are zero
+almost everywhere. In each fiber the same positive sum detects the span
+of the Hecke translates of the spherical vectors. Every irreducible
+summand must therefore have a nonzero spherical vector.
+
+We identify each such irreducible factor by an explicit injection into
+\(E(\lambda)\). Let \(V\) be such a finite-dimensional irreducible
+factor, let \(d_\xi\) denote its polynomial generator, and choose a
+nonzero \(W\)-invariant linear functional \(\ell\in V^*\). Define
+
+\[
+f_v(x)=\ell\bigl(e^{d_x}v\bigr),
+\qquad
+d_x=\sum_i x_i d_{e_i}.
+\tag{F.56}
+\]
+
+The commuting finite matrices make \(f_v\) an entire
+exponential-polynomial. Its central character gives
+
+\[
+p(\partial)f_v=p(\lambda)f_v
+\qquad(p\in \mathcal P^W),
+\]
+
+so \(f_v\in E(\lambda)\). Polynomial-generator intertwining is
+immediate:
+
+\[
+f_{d_\xi v}=\partial_\xi f_v.
+\tag{F.57}
+\]
+
+For a simple root \(\alpha\), put \(s_\alpha=r_\alpha\). The cross
+relation implies the exponential identity
+
+\[
+e^{d_x}s_\alpha
+=s_\alpha e^{d_{s_\alpha x}}
+ +k\int_0^{\alpha\cdot x}e^{d_{x-t\alpha}}\,dt.
+\tag{F.58}
+\]
+
+One verifies it by differentiating the standard Duhamel expression for
+two commuting exponentials and using
+\(s_\alpha d_\xi-d_{s_\alpha\xi}s_\alpha=k(\xi,\alpha)\). Applying the
+invariant functional \(\ell\) yields
+
+\[
+f_{s_\alpha v}(x)
+=f_v(s_\alpha x)
+ +k\int_0^{\alpha\cdot x}f_v(x-t\alpha)\,dt
+=Q(s_\alpha,k)f_v(x).
+\tag{F.59}
+\]
+
+Thus \(v\mapsto f_v\) is a nonzero Hecke-module map into the eigenspace
+representation \(E(\lambda)\); it is nonzero because \(f_v(0)=\ell(v)\).
+Irreducibility makes it injective.
+
+The uniqueness of the irreducible submodule of \(E(\lambda)\) holds for
+singular parameters as well. Theorem 1.2 of {[}4{]} gives uniqueness of
+the physical invariant solution for every parameter, and the propagation
+map {[}4, equation (2.6){]} is injective and intertwines the
+integral-reflection action with ordinary permutations. Thus the
+integral-reflection invariant subspace of \(E(\lambda)\) is
+one-dimensional, including singular parameters. Every nonzero vector in
+a nonzero submodule is an analytic exponential-polynomial, so some
+polynomial derivative has a nonzero value at the origin. Every integral
+reflection preserves evaluation at the origin. Averaging that derivative
+therefore gives a nonzero spherical vector. Every nonzero submodule
+consequently contains the unique spherical line. The submodule it
+generates is irreducible and is the unique irreducible submodule
+\(U(\lambda,k)\).
+
+It follows that every physical irreducible factor is \(U(\lambda,k)\),
+with a positive inner product transported from that factor.
+
+Assemble the representations on the disjoint energy strips from (F.41).
+Borel representatives \(\lambda\) and string partitions can be chosen
+because the invariant map is finite and proper and there are finitely
+many residual strata. The multiplicity spaces carry the identity
+representation of \(W\).
+
+On each strip the quadratic identity (F.27) gives
+\(\mathscr H_k=-\sum_iD_i^2\). Consequently the physical energy on a
+central fiber is \(-\sum_i\lambda_i^2\), which is (F.7). The joint
+spectral representation therefore gives the isometry (F.6) and the
+spectral-projection identity (F.8). This proves Theorem F.1. \(\square\)
+
+\subsection{F.10. The sharp two-species
+inequality}\label{f.10.-the-sharp-two-species-inequality}
+
+\textbf{Corollary F.2.} Let \(N=n+m\ge1\), with \(n\ge m\ge0\), and let
+\(u\in H^1(\mathbb R^N)\) be normalized and separately antisymmetric in
+the first \(n\) and last \(m\) coordinates. Define
+
+\[
+T[u]=\frac12\sum_{i=1}^N\|\partial_i u\|_2^2,\qquad
+D[u]=\sum_{i=1}^n\sum_{j=n+1}^N
+\int\delta(x_i-x_j)|u(x)|^2\,dx.
+\tag{F.60}
+\]
+
+For every \(a\ge0\),
+
+\[
+T[u]-aD[u]\ge-\frac{a^2m}{4},
+\tag{F.61}
+\]
+
+and
+
+\[
+D[u]^2\le mT[u].
+\tag{F.62}
+\]
+
+\textbf{Proof.} For \(a>0\), apply Theorem F.1 with \(k=-a\). The
+\(W\)-type inclusion (S.8) and the alternating projection for
+\(S_n\times S_m\) exclude every string block of size at least three and
+permit at most \(m\) blocks of size two. Explicitly, a block containing
+two labels of the same species is fixed by an odd same-species
+transposition, so its alternating projection vanishes. Every surviving
+dimer must use one label of each species. This argument applies to the
+induced block permutation module and hence to its finite-group
+subquotients, including at coincident string centers.
+
+Each surviving dimer contributes \(-a^2/2\) to (F.7), while each kinetic
+center contribution is nonnegative. Thus
+
+\[
+\varepsilon(q,\nu)\ge-\frac{a^2m}{2}
+\tag{F.63}
+\]
+
+on every surviving physical fiber. The spectral-projection identity
+transfers this lower bound to the separately alternating sector.
+Same-species contact traces vanish on that sector, so
+
+\[
+\frac12q_{-a}[u]=T[u]-aD[u].
+\]
+
+The spectral lower bound holds on the full closed form domain and proves
+(F.61). The case \(a=0\) is immediate. If \(m>0\), maximize
+\(aD[u]-a^2m/4\) over \(a\ge0\) to obtain \(D[u]^2/m\), proving (F.62).
+If \(m=0\), then \(D[u]=0\). \(\square\)
+
+\section{Appendix G. Direct sharp certificates for one minority particle
+and for four balanced
+particles}\label{appendix-g.-direct-sharp-certificates-for-one-minority-particle-and-for-four-balanced-particles}
+
+This appendix gives direct proofs of the sharp contact inequality in
+every population sector \((n,1)\) and in the sector \((2,2)\). The
+proofs use explicit positive threshold solutions and are independent of
+the spectral reduction.
+
+For \(n\geq m\), let \(\psi\in H^1(\mathbb R^{n+m})\) be antisymmetric
+separately in \(x_1,\ldots,x_n\) and \(y_1,\ldots,y_m\), and write
+
+\[
+T[\psi]=\frac12\int\left(\sum_{i=1}^n|\partial_{x_i}\psi|^2
++\sum_{j=1}^m|\partial_{y_j}\psi|^2\right),
+\qquad
+D[\psi]=\sum_{i=1}^n\sum_{j=1}^m
+\int\delta(x_i-y_j)|\psi|^2.
+\tag{G.1}
+\]
+
+We prove, in the stated sectors and for every \(a\geq0\),
+
+\[
+T[\psi]-aD[\psi]\geq-\frac{a^2m}{4}\|\psi\|_2^2.
+\tag{G.2}
+\]
+
+For normalized states, optimization over \(a\) gives the equivalent
+sharp inequality
+
+\[
+D[\psi]^2\leq mT[\psi].
+\tag{G.3}
+\]
+
+\subsection{G.1. An arbitrary number of majority particles and one
+minority
+particle}\label{g.1.-an-arbitrary-number-of-majority-particles-and-one-minority-particle}
+
+Assume \(m=1\), and denote the minority coordinate by \(y\). The case
+\(a=0\) is immediate, so put \(\gamma=a/2>0\). Restrict to the ordered
+chamber
+
+\[
+\Omega_n=\{(x,y)\in\mathbb R^{n+1}:x_1<\cdots<x_n\},
+\qquad r_i=x_i-y.
+\]
+
+Define real functions on the line by
+
+\[
+f_0(r)=e^{-\gamma|r|},
+\qquad
+f_k(r)=\int_0^r f_{k-1}(t)\,dt\quad(k\geq1),
+\tag{G.4}
+\]
+
+where the integral has its usual signed orientation for \(r<0\). Set
+
+\[
+h_n(x,y)=\det\bigl[f_{k-1}(r_i)\bigr]_{i,k=1}^n.
+\tag{G.5}
+\]
+
+\subsubsection{Strict positivity}\label{strict-positivity}
+
+For every \(k\geq1\) and every real \(r\),
+
+\[
+g_k(r):=\frac{f_k(r)}{f_0(r)}
+=\frac1{(k-1)!}\int_0^r t^{k-1}e^{\gamma|t|}\,dt.
+\tag{G.6}
+\]
+
+To verify this identity, work first on either open half-line and put
+\(b=f_0'/f_0\), which is constant there. Induction using (G.4) and the
+values at zero gives \(f_{k-1}-bf_k=r^{k-1}/(k-1)!\). Differentiating
+\(f_k/f_0\), integrating from zero, and using continuity proves (G.6) on
+the whole line. In particular, each \(g_k\) is continuously
+differentiable across zero.
+
+Together with \(g_0=1\), these functions form a strict Chebyshev system.
+Indeed, a nonzero real linear combination
+\(F=c_0+\sum_{k=1}^{n-1}c_kg_k\) satisfies
+
+\[
+F'(r)=e^{\gamma|r|}
+\sum_{k=1}^{n-1}\frac{c_k}{(k-1)!}r^{k-1}.
+\tag{G.7}
+\]
+
+Unless \(F\) is a nonzero constant, its derivative has at most \(n-2\)
+distinct zeros. Rolle's theorem therefore excludes \(n\) distinct zeros
+of \(F\). It follows that the real determinant \(\det[g_{k-1}(r_i)]\)
+never vanishes when \(r_1<\cdots<r_n\).
+
+Its sign is constant on this connected ordered set. To identify the
+sign, take \(r_i=\varepsilon s_i\), with fixed \(0<s_1<\cdots<s_n\), and
+let \(\varepsilon\downarrow0\). Formula (G.6) yields
+
+\[
+\det[g_{k-1}(\varepsilon s_i)]_{i,k=1}^n
+=\frac{\varepsilon^{n(n-1)/2}}{\prod_{k=0}^{n-1}k!}
+\prod_{i<j}(s_j-s_i)
++O\!\left(\varepsilon^{n(n-1)/2+1}\right)>0
+\tag{G.8}
+\]
+
+for sufficiently small \(\varepsilon\). Factoring the positive
+\(f_0(r_i)\) from each row now proves \(h_n>0\) throughout \(\Omega_n\).
+This includes all interior contact planes \(x_i=y\). The function
+vanishes whenever two majority coordinates coincide, because the
+corresponding determinant rows agree.
+
+\subsubsection{The distributional threshold
+equation}\label{the-distributional-threshold-equation}
+
+For a translation-invariant function of \(r_1,\ldots,r_n\), put
+\(S=\sum_i\partial_{r_i}\). The physical kinetic differential expression
+satisfies
+
+\[
+\frac12\left(\sum_{i=1}^n\partial_{x_i}^2+\partial_y^2\right)
+=\frac12\left(\sum_{i=1}^n\partial_{r_i}^2+S^2\right).
+\tag{G.9}
+\]
+
+Write \(\mathcal D[u_0,\ldots,u_{n-1}]\) for the determinant with
+entries \(u_{k-1}(r_i)\). A simultaneous derivative differentiates one
+column at a time. Since \(f_k'=f_{k-1}\) for \(k\geq1\), every such term
+except the first has repeated columns. For \(n\geq2\), this gives
+
+\[
+\begin{aligned}
+Sh_n
+&=\mathcal D[f_0',f_1,f_2,\ldots],\\
+S^2h_n
+&=\mathcal D[f_0'',f_1,f_2,\ldots]
++\mathcal D[f_0',f_0,f_2,\ldots],\\
+\sum_i\partial_{r_i}^2h_n
+&=\mathcal D[f_0'',f_1,f_2,\ldots]
++\mathcal D[f_0,f_0',f_2,\ldots].
+\end{aligned}
+\tag{G.10}
+\]
+
+The last two determinants cancel when the last two lines are added. For
+\(n=1\), the resulting identity follows directly. All these calculations
+are valid in distributions: the functions \(f_k\) are locally Lipschitz,
+their first-derivative recurrence holds globally, and the only delta
+term is
+
+\[
+f_0''=\gamma^2f_0-2\gamma\delta_0.
+\tag{G.11}
+\]
+
+Let \(C_{i1}\) be the cofactor of the first-column entry in row \(i\) of
+(G.5). At \(r_i=0\), that row is \((1,0,\ldots,0)\), so \(C_{i1}=h_n\)
+on the contact plane. Expanding the first column after (G.10)--(G.11)
+therefore proves
+
+\[
+\left[-\frac12\Delta-a\sum_{i=1}^n\delta(x_i-y)\right]h_n
+=-\gamma^2h_n
+\quad\text{in distributions on }\Omega_n.
+\tag{G.12}
+\]
+
+Distinct contact planes cannot meet in the interior of \(\Omega_n\): an
+equality \(x_i=y=x_j\), with \(i\ne j\), lies on the collision-Dirichlet
+boundary. The determinant calculation introduces no higher-codimension
+interaction.
+
+\subsubsection{Ground-state representation and form
+closure}\label{ground-state-representation-and-form-closure}
+
+Take \(\varphi\in C_c^\infty(\Omega_n)\). On its compact support,
+\(h_n\) is locally Lipschitz and bounded below by a positive constant.
+Testing (G.12) with \(|\varphi|^2/h_n\) and expanding the gradient gives
+
+\[
+\begin{aligned}
+\frac12\int_{\Omega_n}|\nabla\varphi|^2
+&-a\sum_i\int_{\Omega_n}\delta(x_i-y)|\varphi|^2
++\gamma^2\int_{\Omega_n}|\varphi|^2\\
+&=\frac12\int_{\Omega_n}h_n^2
+\left|\nabla\left(\frac{\varphi}{h_n}\right)\right|^2
+\geq0.
+\end{aligned}
+\tag{G.13}
+\]
+
+The weak test is admissible by compactly supported \(H^1\) approximation
+and the hyperplane trace estimate. The identity is valid for complex
+\(\varphi\), with real parts taken in the cross term.
+
+The chamber \(\Omega_n\) is a polyhedral Lipschitz domain, and
+\(C_c^\infty(\Omega_n)\) is dense in \(H_0^1(\Omega_n)\). Each contact
+form is continuous in the \(H^1\) norm: zero extension from
+\(H_0^1(\Omega_n)\) belongs to \(H^1(\mathbb R^{n+1})\), where the usual
+hyperplane trace inequality applies. Thus the inequality in (G.13)
+extends to the entire chamber form domain. No convergence of its
+weighted right-hand side is required.
+
+The restriction of an antisymmetric \(H^1\) function has zero trace on
+every majority-collision wall, and hence belongs to \(H_0^1(\Omega_n)\).
+Its full-space norm, kinetic energy, and summed contact form are \(n!\)
+times their chamber values. Multiplication of (G.13) by \(n!\) proves
+(G.2) with \(m=1\). Optimization in \(a\) proves (G.3).
+
+\subsection{G.2. Two particles of each
+species}\label{g.2.-two-particles-of-each-species}
+
+Let \(n=m=2\), \(\gamma=a/2>0\), and work on
+\(\Omega_{2,2}=\{x_1<x_2,\ y_1<y_2\}\). Away from contacts, list all
+coordinates in increasing order as \(z_1<z_2<z_3<z_4\), and let
+\(\omega\) record their species in this order. Define dimensionless gaps
+by
+
+\[
+u=\gamma(z_2-z_1),\qquad
+v=\gamma(z_3-z_2),\qquad
+w=\gamma(z_4-z_3),\qquad
+S=u+w,\quad P=uw.
+\tag{G.14}
+\]
+
+Put
+
+\[
+\begin{aligned}
+A(u,v,w)&=Pe^{-S-2v},\\
+C(u,v,w)&=\frac{e^{-S}}2
+\left[(S-1)(1-e^{-2v})+2v\right],\\
+B(u,v,w)&=A(u,v,w)+C(u,v,w),
+\end{aligned}
+\tag{G.15}
+\]
+
+and define
+
+\[
+h(x,y)=
+\begin{cases}
+A(u,v,w),&\omega\in\{\mathrm{XXYY},\mathrm{YYXX}\},\\
+B(u,v,w),&\omega\in\{\mathrm{XYXY},\mathrm{YXYX}\},\\
+C(u,v,w),&\omega\in\{\mathrm{XYYX},\mathrm{YXXY}\}.
+\end{cases}
+\tag{G.16}
+\]
+
+\subsubsection{Positivity and
+continuity}\label{positivity-and-continuity}
+
+The function \(A\) is positive for strictly positive gaps. For \(C\),
+the identity
+
+\[
+2e^SC
+=S(1-e^{-2v})+\left[2v-(1-e^{-2v})\right]>0
+\tag{G.17}
+\]
+
+follows from \(v>0\) and \(1-e^{-2v}<2v\); it remains strict when
+\(S=0\). Thus all three functions are positive in their open ordering
+regions. The two independent continuity conditions are
+
+\[
+A(u,0,w)=B(u,0,w),
+\qquad
+B(0,v,w)=C(0,v,w).
+\tag{G.18}
+\]
+
+They follow immediately from (G.15). Exchanging the species and
+reversing the coordinate order, which interchanges \(u\) and \(w\),
+gives every other unlike-contact face. Equations (G.15)--(G.18) define a
+continuous, locally Lipschitz function on \(\Omega_{2,2}\). Its values
+on all interior contact faces, including intersections of two disjoint
+contacts, are positive.
+
+On the same-species faces, \(A\) vanishes when \(u=0\) or \(w=0\), and
+\(C\) vanishes when \(v=0\). By continuity this gives zero trace on the
+entire boundary of \(\Omega_{2,2}\).
+
+\subsubsection{Bulk equation and contact
+jumps}\label{bulk-equation-and-contact-jumps}
+
+For a function of the dimensionless gaps,
+
+\[
+\frac12\Delta
+=\gamma^2\mathcal L,
+\qquad
+\mathcal L=
+\partial_u^2+\partial_v^2+\partial_w^2
+-\partial_u\partial_v-\partial_v\partial_w.
+\tag{G.19}
+\]
+
+Differentiation of (G.15) gives
+
+\[
+\mathcal L A=2A,
+\qquad
+\mathcal L B=2B,
+\qquad
+\mathcal L C=2C.
+\tag{G.20}
+\]
+
+For example, expand \(2C\) as \(e^{-S}(S+2v-1)+e^{-S-2v}(1-S)\); each
+summand separately has eigenvalue two under \(\mathcal L\), as does
+\(Pe^{-S-2v}\).
+
+Introduce the dimensionless inward pair-relative derivatives
+
+\[
+\mathscr D_1=\partial_u-\frac12\partial_v,
+\qquad
+\mathscr D_2=\partial_v-\frac12(\partial_u+\partial_w),
+\qquad
+\mathscr D_3=\partial_w-\frac12\partial_v.
+\tag{G.21}
+\]
+
+At the face \(z_i=z_{i+1}\), the physical inward derivative at fixed
+pair midpoint and fixed other coordinates is \(\gamma\mathscr D_i\). The
+jump of the labeled pair-relative derivative across this face is the sum
+of the inward derivatives from its two ordering regions. By the
+symmetries used for continuity, all unlike-contact jumps reduce to
+
+\[
+\begin{aligned}
+\left.(\mathscr D_2A+\mathscr D_2B)\right|_{v=0}
+&=-2A(u,0,w),\\
+\left.(\mathscr D_1B+\mathscr D_1C)\right|_{u=0}
+&=-2B(0,v,w).
+\end{aligned}
+\tag{G.22}
+\]
+
+These identities follow directly from (G.15). In the first, one may use
+\(\mathscr D_2A|_{v=0}=e^{-S}(-P-S/2)\) and
+\(\mathscr D_2C|_{v=0}=Se^{-S}\). In the second,
+\(\mathscr D_1A|_{u=0}=we^{-w-2v}\) and
+\(2\mathscr D_1C|_{u=0}=e^{-w}(1-w-e^{-2v}-2v)\).
+
+After restoring the factor \(\gamma\), (G.22) gives the physical jump
+\(-2\gamma h=-ah\) at every unlike contact. Together with (G.20), this
+proves
+
+\[
+\left[-\frac12\Delta-a\sum_{i,j=1}^2\delta(x_i-y_j)\right]h
+=-2\gamma^2h
+=-\frac{a^2}{2}h
+\quad\text{on }\Omega_{2,2}
+\tag{G.23}
+\]
+
+in distributions. A continuous, piecewise smooth function with finite
+first-derivative jumps contributes only hypersurface measures under its
+second distributional derivatives. Thus intersections of contact faces
+introduce no additional interaction term.
+
+Apply the ground-state identity (G.13) with this \(h\) and with
+\(\gamma^2\) replaced by \(2\gamma^2\). The same collision-Dirichlet
+density and trace argument extends the inequality to
+\(H_0^1(\Omega_{2,2})\). The full-space forms are \(2!2!\) times the
+chamber forms, so (G.2) follows for \((n,m)=(2,2)\). The case \(a=0\) is
+immediate, and optimization again gives (G.3).
+
+\subsection{G.3. Sharpness}\label{g.3.-sharpness}
+
+For \(a>0\), the normalized two-body relative ground state is
+
+\[
+\phi_a(r)=\sqrt{a/2}\,e^{-a|r|/2},
+\qquad
+\left[-\partial_r^2-a\delta(r)\right]\phi_a
+=-\frac{a^2}{4}\phi_a.
+\tag{G.24}
+\]
+
+For \((n,1)\), use one such dimer and \(n-1\) unpaired majority
+particles. For \((2,2)\), use two dimers. Cut off each relative wave
+function smoothly at increasing distance and put every dimer center and
+every unpaired particle into an increasingly broad smooth packet. Choose
+their one-particle supports in mutually separated cells and
+antisymmetrize separately in the species. The exchange terms have
+disjoint supports, unwanted contacts vanish, and the energy is additive.
+The relative-cutoff errors and all center and spectator kinetic energies
+tend to zero.
+
+Consequently, in every sector treated here,
+
+\[
+\inf_{\substack{\psi\in H^1,\ \|\psi\|_2=1\\
+\psi\ \mathrm{separately\ antisymmetric}}}
+\bigl(T[\psi]-aD[\psi]\bigr)
+=-\frac{a^2m}{4}.
+\tag{G.25}
+\]
+
+At \(a=0\), the same equality follows by using arbitrarily broad,
+mutually separated free packets.
+
+For the same trial sequence at any fixed \(a>0\),
+
+\[
+T[\psi]\longrightarrow\frac{ma^2}{4},
+\qquad
+D[\psi]\longrightarrow\frac{ma}{2},
+\qquad
+\frac{D[\psi]^2}{T[\psi]}\longrightarrow m.
+\tag{G.26}
+\]
+
+Thus the contact constants in (G.3) are sharp as well.
+
+\section{References and verification
+notes}\label{references-and-verification-notes}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Z.-Q. Ma and C. N. Yang, \emph{Ground State Energy for Fermions in a
+  1D Harmonic Trap with Delta Function Interaction}, Chinese Physics
+  Letters \textbf{26} (2009), 120505. DOI:
+  \href{https://doi.org/10.1088/0256-307X/26/12/120505}{10.1088/0256-307X/26/12/120505}.
+  Complete author manuscript:
+  \href{https://arxiv.org/abs/0909.0305}{arXiv:0909.0305}.
+\item
+  Y.-H. Wang and Z.-Q. Ma, \emph{Spin-1/2 Fermion Gas in One-Dimensional
+  Harmonic Trap with Attractive Delta Function Interaction}, Chinese
+  Physics Letters \textbf{34} (2017), 020501. DOI:
+  \href{https://doi.org/10.1088/0256-307X/34/2/020501}{10.1088/0256-307X/34/2/020501}.
+  \href{https://cpl.iphy.ac.cn/fileCPL/journal/article/cpl/html/2017/0256-307X/0256-307X-2017-34-2-020501.html}{Official
+  full text}.
+\item
+  E. H. Lieb and D. C. Mattis, \emph{Theory of Ferromagnetism and the
+  Ordering of Electronic Energy Levels}, Physical Review \textbf{125}
+  (1962), 164-172. DOI:
+  \href{https://doi.org/10.1103/PhysRev.125.164}{10.1103/PhysRev.125.164}.
+\item
+  G. J. Heckman and E. M. Opdam, \emph{Yang's system of particles and
+  Hecke algebras}, Annals of Mathematics \textbf{145} (1997), 139--173.
+  DOI: \href{https://doi.org/10.2307/2951825}{10.2307/2951825}.
+  \href{https://www.math.ru.nl/~heckman/Heck_8.pdf}{Author full text}.
+  Theorem 1.5 and Remark 3.21 supply the invariant-space isometry.
+  Section 2 supplies algebraic integral reflections and propagation;
+  Theorem 1.2 gives uniqueness of the invariant eigenfunction at every
+  parameter. Appendix F derives the required full physical realization.
+  Type-A cluster strata are described at the end of Section 1 and in
+  Proposition 4.1.
+\item
+  G. J. Heckman and E. M. Opdam, \emph{Erratum: Yang's system of
+  particles and Hecke algebras}, Annals of Mathematics \textbf{146}
+  (1997), 749--750. DOI:
+  \href{https://doi.org/10.2307/2952460}{10.2307/2952460}.
+  \href{https://pure.uva.nl/ws/files/2106671/29532_131614y.pdf}{University
+  repository full text}. The two-page erratum corrects historical
+  attribution and terminology only.
+\end{enumerate}
+
+The proof uses standard quadratic-form trace theory, the fermionic
+variational principle, finite-group representation theory, elementary
+convex analysis, compact Sobolev embeddings on bounded domains, and
+lower semicontinuity of convex integral functionals. The nonsharp
+stability, thermodynamic construction, localization identity, overlap
+correction, occupation-tail argument, and endpoint reduction are derived
+explicitly.
+
+For the sharp bound, the external spectral inputs are the invariant
+positive isometry and type-A residual classification in {[}4{]}.
+Appendix F proves the full physical support theorem from those inputs.
+The proof explicitly addresses closed domains, exclusion of an invisible
+nonspherical summand, central spectral intertwining, and submodule
+rather than quotient realization. These are the obligations that
+revision 3 isolated as Hypothesis H.
+
+The factor of two between {[}4{]} and the present Hamiltonian is checked
+in (S.3), (S.11), and Appendix F. Two finite-group derivations give the
+required permutation types. Appendices C and G give independent
+positive-function certificates, including every one-minority population
+and the balanced four-particle population. The manuscript claims neither
+formal verification nor exhaustive novelty verification.
+
+\subsection{Verification record}\label{verification-record}
+
+The earlier adversarial review rederived the canonical rounding,
+negative-coupling localization factor, exact functional scaling,
+hard-core occupation-tail passage, minority Hardy estimate, spin
+identification, dimer normalization, three-particle contact jumps, and
+endpoint-to-finite-system replication. Revision 3 corrected the order of
+mass restoration and expanded the relevant domain and normalization
+arguments.
+
+Revision 4 supplies the previously missing physical spectral bridge in
+Appendix F. Independent adversarial passes checked its strong-limit
+Duhamel argument, contact-form heat-semigroup identification, vertex
+analyticity and trace continuity, common graph-core construction,
+central resolvent intertwining, fiberwise spherical cyclicity, and
+injection into the actual eigenspace module. The domain identification
+for common smooth vectors, the center-of-mass Fourier factor, and
+measurable fiber cyclicity are explicit in the final text. The bridge
+was also checked against the inducing character, singular parameters,
+and energy normalization in (S.3)--(S.12). No additional unproved
+spectral hypothesis remains in the stated theorem.
+
+\end{document}
