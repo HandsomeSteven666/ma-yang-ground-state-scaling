@@ -1,0 +1,7 @@
+import MaYang.ScalarSameSpinTrace
+#print axioms MaYang.ScalarSameSpinTrace.wallPoint_injective
+#print axioms MaYang.ScalarSameSpinTrace.swap_sameWall
+#print axioms MaYang.ScalarSameSpinTrace.swap_fixes_wall
+#print axioms MaYang.ScalarSameSpinTrace.trace_swap_self
+#print axioms MaYang.ScalarSameSpinTrace.same_spin_trace_zero
+#print axioms MaYang.ScalarSameSpinTrace.sum_trace_sq_opposite

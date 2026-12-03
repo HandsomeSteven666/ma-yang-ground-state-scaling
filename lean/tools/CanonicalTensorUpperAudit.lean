@@ -1,0 +1,22 @@
+import MaYang.CanonicalTensorEnergy
+import MaYang.CanonicalTensorSpin
+import MaYang.CanonicalTensorUpper
+#print axioms MaYang.CanonicalTensorEnergy.sum_pairs_two_blocks
+#print axioms MaYang.CanonicalTensorEnergy.contactsGraph
+#print axioms MaYang.CanonicalTensorEnergy.formGraph
+#print axioms MaYang.CanonicalTensorEnergy.formGraph_components
+#print axioms MaYang.CanonicalTensorEnergy.tensor_contactsGraph
+#print axioms MaYang.CanonicalTensorEnergy.tensor_formGraph
+#print axioms MaYang.CanonicalTensorEnergy.tensor_formGraph_quotient
+#print axioms MaYang.CanonicalTensorEnergy.pairIndices_empty_of_subsingleton
+#print axioms MaYang.CanonicalTensorEnergy.tensor_formGraph_small_right
+#print axioms MaYang.CanonicalTensorEnergy.tensor_formGraph_both_small
+#print axioms MaYang.CanonicalTensorEnergy.formGraph_quotient_eq_shifted
+#print axioms MaYang.CanonicalTensorSpin.join_swap_left
+#print axioms MaYang.CanonicalTensorSpin.join_swap_right
+#print axioms MaYang.CanonicalTensorSpin.blockOf
+#print axioms MaYang.CanonicalTensorSpin.blockInterval
+#print axioms MaYang.CanonicalTensorSpin.tensor_support_blockOf
+#print axioms MaYang.CanonicalTensorSpin.tensor_internal_swap
+#print axioms MaYang.CanonicalTensorUpper.pairwise_blockInterval
+#print axioms MaYang.CanonicalTensorUpper.original_spin_two_box_upper

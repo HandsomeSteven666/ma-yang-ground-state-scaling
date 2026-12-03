@@ -1,0 +1,13 @@
+import MaYang.CanonicalFreeBulkLower
+open MaYang.CanonicalFreeBulkLower
+#print axioms boxIntegral_congr_global
+#print axioms kinetic_neumann_lower
+#print axioms homogeneous_zero_eq_kinetic
+#print axioms free_energy_neumann_lower
+#print axioms repulsive_energy_neumann_lower
+#print axioms neumannCost_per_length_tendsto
+#print axioms tendsto_neumannNormalized
+#print axioms neumannNormalized_le
+#print axioms repulsive_limit_lower
+#print axioms attractive_dilute_eventually_above
+#print axioms attractive_dilute_limit_lower

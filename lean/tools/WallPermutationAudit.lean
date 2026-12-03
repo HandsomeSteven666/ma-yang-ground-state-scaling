@@ -1,0 +1,23 @@
+import MaYang.WallPermutation
+#print axioms MaYang.WallPermutation.spectator_injective
+#print axioms MaYang.WallPermutation.spectator_ne
+#print axioms MaYang.WallPermutation.exists_spectator
+#print axioms MaYang.WallPermutation.exists_spectator_transport
+#print axioms MaYang.WallPermutation.spectatorPerm_spec
+#print axioms MaYang.WallPermutation.wallPoint_first
+#print axioms MaYang.WallPermutation.wallPoint_second
+#print axioms MaYang.WallPermutation.wallPoint_spectator
+#print axioms MaYang.WallPermutation.wallMap_mp
+#print axioms MaYang.WallPermutation.wallPoint_transport
+#print axioms MaYang.WallPermutation.act_continuous
+#print axioms MaYang.WallPermutation.trace_act_eq
+#print axioms MaYang.WallPermutation.trace_act_norm
+#print axioms MaYang.WallPermutation.ordered_mem
+#print axioms MaYang.WallPermutation.ordered_of_mem
+#print axioms MaYang.WallPermutation.ordered_sameWall
+#print axioms MaYang.WallPermutation.pairSq_swap
+#print axioms MaYang.WallPermutation.pairSq_ordered
+#print axioms MaYang.WallPermutation.pairSq_act
+#print axioms MaYang.WallPermutation.sum_trace_sq_act
+#print axioms MaYang.WallPermutation.shifted_act
+#print axioms MaYang.WallPermutation.shifted_signedAct

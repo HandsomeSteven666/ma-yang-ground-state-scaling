@@ -1,0 +1,11 @@
+import MaYang.CanonicalBulkRationalRay
+#print axioms MaYang.CanonicalBulkRationalRay.floor_div_length
+#print axioms MaYang.CanonicalBulkRationalRay.ceil_div_length
+#print axioms MaYang.CanonicalBulkRationalRay.eventually_nonneg_of_ratio
+#print axioms MaYang.CanonicalBulkRationalRay.index_atTop_of_ratio
+#print axioms MaYang.CanonicalBulkRationalRay.down_add_up
+#print axioms MaYang.CanonicalBulkRationalRay.repeat_upCount
+#print axioms MaYang.CanonicalBulkRationalRay.repeated_energy_scaled_limit
+#print axioms MaYang.CanonicalBulkRationalRay.tendsto_of_pad_sandwich
+#print axioms MaYang.CanonicalBulkRationalRay.bulk_tendsto_of_positive_rational_density
+#print axioms MaYang.CanonicalBulkRationalRay.bulk_tendsto_translated_of_positive_rational_density

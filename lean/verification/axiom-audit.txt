@@ -1,0 +1,35 @@
+'MaYang.MainTheorem.general_trapped_scaling_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.exact_free_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.exact_polarized_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.strong_repulsion_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.strong_repulsion_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.sharp_finite_attractive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.sharp_finite_attractive_scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.strong_attraction_bounded_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.strong_attraction_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.ma_yang_conjectures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.YangSharpContact.smooth_blockAntisym_sharp_contact_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaYang.DirichletSineUpper.polarizedConstant_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.MainTheorem.ma_yang_conjectures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.TrappedScalingLimit.exists_admissible_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.PhysicalSpinDecomposition.full_top_infimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.PhysicalLadderEnergy.rayleigh_eq_original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.SpectatorProjection.cartesianTrace_eq_eval_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.ManyBodyCoordinates.toRelative_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.WeightInfimum.finite_contact_weight_full_spin_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaYang.YangSharpContact.smooth_blockAntisym_sharp_contact_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaYang.YangSharpContact.originalEnergy_attractive_sharp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaYang.YangSharpContact.maYangLimit_attractive_bounded_remainder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaYang.YangSharpContact.tendsto_maYangLimit_attractive_div_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MaYang.TrappedScalingLimit.tendsto_originalEnergy_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'balanced_original_equation_7' depends on axioms: [propext, Classical.choice, Quot.sound]

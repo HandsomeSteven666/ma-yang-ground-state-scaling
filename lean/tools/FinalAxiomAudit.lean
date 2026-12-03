@@ -1,0 +1,14 @@
+import MaYang.MainTheorem
+
+#print axioms MaYang.MainTheorem.general_trapped_scaling_limit
+#print axioms MaYang.MainTheorem.exact_free_value
+#print axioms MaYang.MainTheorem.exact_polarized_boundary
+#print axioms MaYang.MainTheorem.strong_repulsion_bounds
+#print axioms MaYang.MainTheorem.strong_repulsion_limit
+#print axioms MaYang.MainTheorem.sharp_finite_attractive_bound
+#print axioms MaYang.MainTheorem.sharp_finite_attractive_scaled_bound
+#print axioms MaYang.MainTheorem.strong_attraction_bounded_remainder
+#print axioms MaYang.MainTheorem.strong_attraction_limit
+#print axioms MaYang.MainTheorem.ma_yang_conjectures
+#print axioms MaYang.YangSharpContact.smooth_blockAntisym_sharp_contact_lower
+#print axioms MaYang.DirichletSineUpper.polarizedConstant_eq

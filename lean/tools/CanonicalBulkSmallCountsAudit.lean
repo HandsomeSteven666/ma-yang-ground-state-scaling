@@ -1,0 +1,10 @@
+import MaYang.CanonicalBulkComparisonLimit
+
+#print axioms MaYang.CanonicalBulkSmallCounts.energy_one_le_translate
+#print axioms MaYang.CanonicalBulkSmallCounts.energy_one_translate
+#print axioms MaYang.CanonicalBulkSmallCounts.energy_translation_all
+#print axioms MaYang.CanonicalBulkSmallCounts.polarized_repeat_one
+#print axioms MaYang.CanonicalBulkSmallCounts.polarized_one_bulk_lower
+#print axioms MaYang.CanonicalBulkSmallCounts.finite_dirichlet_lower_all
+#print axioms MaYang.CanonicalBulkComparisonLimit.scaled_bulk_limit
+#print axioms MaYang.CanonicalBulkComparisonLimit.tendsto_of_sliding_comparison

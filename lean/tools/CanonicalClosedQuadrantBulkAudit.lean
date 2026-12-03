@@ -1,0 +1,22 @@
+import MaYang.CanonicalClosedQuadrantBulk
+
+#print axioms MaYang.CanonicalVacuumBulk.energy_zero_particles
+#print axioms MaYang.CanonicalVacuumBulk.energy_small_nonneg
+#print axioms MaYang.CanonicalVacuumBulk.energy_attractive_lower_count
+#print axioms MaYang.CanonicalVacuumBulk.energy_upper_all_counts
+#print axioms MaYang.CanonicalVacuumBulk.total_density_limit
+#print axioms MaYang.CanonicalVacuumBulk.tendsto_vacuum
+#print axioms MaYang.CanonicalVacuumBulk.tendsto_vacuum_translated
+#print axioms MaYang.CanonicalPolarizedFiber.slice_interior
+#print axioms MaYang.CanonicalPolarizedFiber.slice_pol_antisym
+#print axioms MaYang.CanonicalPolarizedFiber.energy_mul_mass_le_kinetic
+#print axioms MaYang.CanonicalPolarizedFiber.kinetic_fiber_lower
+#print axioms MaYang.CanonicalPolarizedFiber.majority_free_lower
+#print axioms MaYang.CanonicalPolarizedFiber.tendsto_dilute_free
+#print axioms MaYang.CanonicalPolarizedFiber.tendsto_dilute
+#print axioms MaYang.CanonicalClosedQuadrantBulk.energy_flip
+#print axioms MaYang.CanonicalClosedQuadrantBulk.swapPath
+#print axioms MaYang.CanonicalClosedQuadrantBulk.tendsto_dilute_other
+#print axioms MaYang.CanonicalClosedQuadrantBulk.quadrantBulk
+#print axioms MaYang.CanonicalClosedQuadrantBulk.tendsto_quadrantBulk
+#print axioms MaYang.CanonicalClosedQuadrantBulk.tendsto_quadrantBulk_translated

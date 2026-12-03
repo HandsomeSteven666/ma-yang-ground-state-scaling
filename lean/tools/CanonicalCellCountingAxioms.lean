@@ -1,0 +1,16 @@
+import MaYang.CanonicalCellCounting
+#print axioms MaYang.CanonicalCellCounting.orderedSplit_left_mem
+#print axioms MaYang.CanonicalCellCounting.orderedSplit_right_not_mem
+#print axioms MaYang.CanonicalCellCounting.orderedSplit_left_mono
+#print axioms MaYang.CanonicalCellCounting.orderedSplit_left_surj
+#print axioms MaYang.CanonicalCellCounting.mem_labelSites
+#print axioms MaYang.CanonicalCellCounting.sum_labelSites
+#print axioms MaYang.CanonicalCellCounting.sum_labelPairs
+#print axioms MaYang.CanonicalCellCounting.cellForm_eq_trap_plus_blocks
+#print axioms MaYang.CanonicalCellCounting.cellForm_lower_of_labelBlocks
+#print axioms MaYang.CanonicalCellCounting.orderedSplit_sum_sites
+#print axioms MaYang.CanonicalCellCounting.orderedSplit_sum_pairs
+#print axioms MaYang.CanonicalCellCounting.labelEnergy_eq_ordered
+#print axioms MaYang.CanonicalCellCounting.labelEnergy_nonneg_small
+#print axioms MaYang.CanonicalCellCounting.labelEnergy_lower_from_canonical
+#print axioms MaYang.CanonicalCellCounting.trap_lower_from_cell_pointwise

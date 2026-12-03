@@ -1,0 +1,16 @@
+import MaYang.CanonicalAttractiveBulkRay
+#print axioms MaYang.CanonicalAttractiveBulkRay.flip_eq_iff
+#print axioms MaYang.CanonicalAttractiveBulkRay.flip_antisym
+#print axioms MaYang.CanonicalAttractiveBulkRay.flip_downCount
+#print axioms MaYang.CanonicalAttractiveBulkRay.downCount_le
+#print axioms MaYang.CanonicalAttractiveBulkRay.true_of_count_zero
+#print axioms MaYang.CanonicalAttractiveBulkRay.component_stability_oriented
+#print axioms MaYang.CanonicalAttractiveBulkRay.component_stability
+#print axioms MaYang.CanonicalAttractiveBulkRay.energy_stability
+#print axioms MaYang.CanonicalAttractiveBulkRay.rayEnergy_normalized_bddBelow_all
+#print axioms MaYang.CanonicalAttractiveBulkRay.rayEnergy_perLength_tendsto_all
+#print axioms MaYang.CanonicalAttractiveBulkRay.bulk_perLength_tendsto_of_weight_all
+#print axioms MaYang.CanonicalAttractiveBulkRay.energy_mono_interval
+#print axioms MaYang.CanonicalAttractiveBulkRay.ray_limit_infimum
+#print axioms MaYang.CanonicalAttractiveBulkRay.ray_limit_stability
+#print axioms MaYang.AttractiveStability.two_component_stability

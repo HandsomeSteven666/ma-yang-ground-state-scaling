@@ -1,0 +1,16 @@
+import MaYang.CanonicalBulkPadding
+#print axioms MaYang.CanonicalBulkPadding.weight_appendConfiguration
+#print axioms MaYang.CanonicalBulkPadding.downCount_appendConfiguration
+#print axioms MaYang.CanonicalBulkPadding.energy_one_le_scaled
+#print axioms MaYang.CanonicalBulkPadding.padding_trial_mass_pos
+#print axioms MaYang.CanonicalBulkPadding.paddingConstant_nonneg
+#print axioms MaYang.CanonicalBulkPadding.energy_one_le_padding
+#print axioms MaYang.CanonicalBulkPadding.energy_adjacent_append
+#print axioms MaYang.CanonicalBulkPadding.energy_padding_linear
+#print axioms MaYang.CanonicalBulkPadding.energy_padding_bound
+#print axioms MaYang.CanonicalBulkPadding.energy_le_of_padding
+#print axioms MaYang.CanonicalBulkPadding.exists_downCount
+#print axioms MaYang.CanonicalBulkPadding.energy_le_of_counts_padding
+#print axioms MaYang.CanonicalBulkPadding.energy_le_of_counts_padding_linear
+#print axioms MaYang.CanonicalBulkPadding.energy_le_of_counts_padding_patch
+#print axioms MaYang.CanonicalBulkPadding.energy_le_of_population_inclusion

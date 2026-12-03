@@ -1,0 +1,27 @@
+import MaYang.CanonicalMultiboxTrial
+#print axioms MaYang.CanonicalMultiboxTrial.Tree
+#print axioms MaYang.CanonicalMultiboxTrial.labels
+#print axioms MaYang.CanonicalMultiboxTrial.intervals
+#print axioms MaYang.CanonicalMultiboxTrial.assignments
+#print axioms MaYang.CanonicalMultiboxTrial.configuration
+#print axioms MaYang.CanonicalMultiboxTrial.weight_append
+#print axioms MaYang.CanonicalMultiboxTrial.packet
+#print axioms MaYang.CanonicalMultiboxTrial.labelsFintype
+#print axioms MaYang.CanonicalMultiboxTrial.packet_diff
+#print axioms MaYang.CanonicalMultiboxTrial.packet_compact
+#print axioms MaYang.CanonicalMultiboxTrial.packetGraph
+#print axioms MaYang.CanonicalMultiboxTrial.packetMass
+#print axioms MaYang.CanonicalMultiboxTrial.packet_mass_append
+#print axioms MaYang.CanonicalMultiboxTrial.packet_mass_pos
+#print axioms MaYang.CanonicalMultiboxTrial.intervals_subset
+#print axioms MaYang.CanonicalMultiboxTrial.packet_intervals_pairwise
+#print axioms MaYang.CanonicalMultiboxTrial.packet_support_refined
+#print axioms MaYang.CanonicalMultiboxTrial.packet_support_union
+#print axioms MaYang.CanonicalMultiboxTrial.packet_antisym
+#print axioms MaYang.CanonicalMultiboxTrial.finSum_inl_mono
+#print axioms MaYang.CanonicalMultiboxTrial.finSum_inr_mono
+#print axioms MaYang.CanonicalMultiboxTrial.packetQuotient
+#print axioms MaYang.CanonicalMultiboxTrial.packet_quotient_append
+#print axioms MaYang.CanonicalMultiboxTrial.summedQuotients
+#print axioms MaYang.CanonicalMultiboxTrial.packet_quotient_eq_sum
+#print axioms MaYang.CanonicalMultiboxTrial.original_spin_le_multibox_trials

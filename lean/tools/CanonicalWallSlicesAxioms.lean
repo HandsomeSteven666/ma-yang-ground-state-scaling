@@ -1,0 +1,13 @@
+import MaYang.CanonicalWallSlices
+#print axioms MaYang.CanonicalWallSlices.liftedPair_ne
+#print axioms MaYang.CanonicalWallSlices.spectatorJoin_spec
+#print axioms MaYang.CanonicalWallSlices.wallJoin_apply
+#print axioms MaYang.CanonicalWallSlices.wallPoint_wallJoin
+#print axioms MaYang.CanonicalWallSlices.wallJoin_volume
+#print axioms MaYang.CanonicalWallSlices.wallJoin_preimage
+#print axioms MaYang.CanonicalWallSlices.wallJoin_cell_volume
+#print axioms MaYang.CanonicalWallSlices.wallIntegral_fubini
+#print axioms MaYang.CanonicalWallSlices.bulkIntegral_fubini
+#print axioms MaYang.CanonicalWallSlices.wallSquare_slice_fubini
+#print axioms MaYang.CanonicalWallSlices.bulkSquare_state_slice_fubini
+#print axioms MaYang.CanonicalWallSlices.bulkSquare_derivative_slice_fubini

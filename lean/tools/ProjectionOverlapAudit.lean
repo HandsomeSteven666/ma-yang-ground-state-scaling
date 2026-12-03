@@ -1,0 +1,18 @@
+import MaYang.ProjectionOverlap
+#print axioms MaYang.ProjectionOverlap.normProfile_ae
+#print axioms MaYang.ProjectionOverlap.continuous_normProfile
+#print axioms MaYang.ProjectionOverlap.absOverlap_integrable
+#print axioms MaYang.ProjectionOverlap.absOverlap_eq_integral
+#print axioms MaYang.ProjectionOverlap.absOverlap_nonneg
+#print axioms MaYang.ProjectionOverlap.absOverlap_pos
+#print axioms MaYang.ProjectionOverlap.continuous_absOverlap_right
+#print axioms MaYang.ProjectionOverlap.stateInner_eq_integral
+#print axioms MaYang.ProjectionOverlap.seedSign_mul_eq_abs
+#print axioms MaYang.ProjectionOverlap.signed_stateInner_eq_absOverlap
+#print axioms MaYang.ProjectionOverlap.signed_stateInner_eq_own_absOverlap
+#print axioms MaYang.ProjectionOverlap.positive_sum_absOverlap
+#print axioms MaYang.ProjectionOverlap.exists_positive_overlap_subseq
+#print axioms MaYang.ProjectionOverlap.stateInner_sq_sum_le
+#print axioms MaYang.ProjectionOverlap.positive_projected_mass
+#print axioms MaYang.ProjectionOverlap.approximate_highest_energy_of_signed_sequence
+#print axioms MaYang.ProjectionOverlap.exists_signed_of_weightCore

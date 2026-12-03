@@ -9,9 +9,16 @@ Rigorous proof of the scaling-limit existence, local-density variational formula
 > [!IMPORTANT]
 > ### Academic Disclosure / 学术声明
 > - **Preprint Status（预印本状态）**: The manuscripts in this repository have **not** yet undergone formal journal peer review. Independent mathematical scrutiny, comments, and critiques are welcome.
-> - **Verification Scope（核验说明）**: Automated symbolic/algebraic checks (`verification/verify_spectral_and_certificates.py`) and an equation-by-equation technical audit (`docs/independent_audit_report.md`) are included for transparency and reproducibility; no formal theorem-prover (Lean/Coq/Isabelle) certification is claimed.
+> - **AI Assistance（AI 辅助）**: ChatGPT assisted with the mathematical derivations in the preprints.
+> - **Verification Scope（核验说明）**: Automated symbolic/algebraic checks (`verification/verify_spectral_and_certificates.py`) and an equation-by-equation technical audit (`docs/independent_audit_report.md`) are included for transparency and reproducibility. The separate [Lean 4 development](./lean/README.md) formalizes the original variational ground-state conjectures and both coupling endpoints. It does not certify every statement or proof route in the companion spectral manuscript.
 
 ---
+
+## Lean 4 formalization / Lean 4 形式化
+
+The complete source is in [`lean/`](./lean/README.md) ([中文导读](./lean/START_HERE.zh.md)).
+Start with [`MaYang.MainTheorem.ma_yang_conjectures`](./lean/MaYang/MainTheorem.lean).
+The pinned Lean 4.19.0 build and [axiom audit](./lean/verification/axiom-audit.txt) passed.
 
 ## Overview
 

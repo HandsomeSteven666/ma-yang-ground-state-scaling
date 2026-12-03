@@ -1,0 +1,23 @@
+import MaYang.CanonicalRepulsiveBulkRay
+#print axioms MaYang.CanonicalBulkSpinRelabel.permTrial_antisym
+#print axioms MaYang.CanonicalBulkSpinRelabel.homogeneous_signedAct
+#print axioms MaYang.CanonicalBulkSpinRelabel.values_perm_subset
+#print axioms MaYang.CanonicalBulkSpinRelabel.values_perm
+#print axioms MaYang.CanonicalBulkSpinRelabel.energy_of_same_weight
+#print axioms MaYang.CanonicalRepulsiveBulkRay.energy_translation
+#print axioms MaYang.CanonicalRepulsiveBulkRay.energy_nonneg
+#print axioms MaYang.CanonicalRepulsiveBulkRay.energy_adjacent_of_le
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSpin
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSplit
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSplit_left_mono
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSplit_right_mono
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSpin_split_left
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSpin_split_right
+#print axioms MaYang.CanonicalRepulsiveBulkRay.block_count_le
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSpin_weight
+#print axioms MaYang.CanonicalRepulsiveBulkRay.repeatSpin_downCount
+#print axioms MaYang.CanonicalRepulsiveBulkRay.rayEnergy
+#print axioms MaYang.CanonicalRepulsiveBulkRay.rayEnergy_subadditive
+#print axioms MaYang.CanonicalRepulsiveBulkRay.rayEnergy_normalized_bddBelow
+#print axioms MaYang.CanonicalRepulsiveBulkRay.rayEnergy_perLength_tendsto
+#print axioms MaYang.CanonicalRepulsiveBulkRay.bulk_perLength_tendsto_of_weight

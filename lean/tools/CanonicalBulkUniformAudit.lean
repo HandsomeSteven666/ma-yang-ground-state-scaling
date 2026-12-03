@@ -1,0 +1,15 @@
+import MaYang.CanonicalBulkFiniteLower
+
+#print axioms MaYang.CanonicalBulkUniform.boxDensities_mem
+#print axioms MaYang.CanonicalBulkUniform.boxDensities_limit
+#print axioms MaYang.CanonicalBulkUniform.closed_path_with_volume
+#print axioms MaYang.CanonicalBulkUniform.local_bulk_estimate
+#print axioms MaYang.CanonicalBulkUniform.quadrantBulk_continuousOn
+#print axioms MaYang.CanonicalBulkUniform.compact_uniform_bulk_estimate
+#print axioms MaYang.CanonicalBulkClosedConvex.quadrant_convex
+#print axioms MaYang.CanonicalBulkClosedConvex.positiveDensities_subset_quadrant
+#print axioms MaYang.CanonicalBulkClosedConvex.quadrantBulk_eq_bulk_on_interior
+#print axioms MaYang.CanonicalBulkClosedConvex.quadrantBulk_convexOn
+#print axioms MaYang.CanonicalBulkFiniteLower.repeatSpin_upCount
+#print axioms MaYang.CanonicalBulkFiniteLower.ray_equals_quadrantBulk
+#print axioms MaYang.CanonicalBulkFiniteLower.finite_dirichlet_lower

@@ -1,0 +1,7 @@
+import MaYang.CanonicalBoxLowerLift
+#print axioms MaYang.CanonicalBoxLowerLift.slice_same_spin_exchange
+#print axioms MaYang.CanonicalBoxLowerLift.sliced_state_integrable
+#print axioms MaYang.CanonicalBoxLowerLift.sliced_derivative_integrable
+#print axioms MaYang.CanonicalBoxLowerLift.sliced_wall_integrable
+#print axioms MaYang.CanonicalBoxLowerLift.lift_interacting_block_lower
+#print axioms MaYang.CanonicalBoxLowerLift.lift_interacting_weak_block_lower

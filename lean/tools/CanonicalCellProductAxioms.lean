@@ -1,0 +1,7 @@
+import MaYang.CanonicalCellProduct
+#print axioms MaYang.CanonicalCellProduct.cell_eq_pi
+#print axioms MaYang.CanonicalCellProduct.volume_cell_eq_pi
+#print axioms MaYang.CanonicalCellProduct.wallCell_eq_prod
+#print axioms MaYang.CanonicalCellProduct.volume_wallCell_eq_prod
+#print axioms MaYang.CanonicalCellProduct.join_cell_preimage
+#print axioms MaYang.CanonicalCellProduct.join_cell_volume

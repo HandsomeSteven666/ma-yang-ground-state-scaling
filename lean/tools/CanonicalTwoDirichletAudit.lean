@@ -1,0 +1,6 @@
+import MaYang.CanonicalTwoDirichlet
+#print axioms MaYang.CanonicalTwoDirichlet.cellBound
+#print axioms MaYang.CanonicalTwoDirichlet.local_trapped_trial
+#print axioms MaYang.CanonicalTwoDirichlet.original_spin_two_dirichlet_upper
+#print axioms MaYang.CanonicalTwoDirichlet.square_le_max_endpoints
+#print axioms MaYang.CanonicalTwoDirichlet.original_spin_adjacent_dirichlet_upper

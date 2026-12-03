@@ -1,0 +1,22 @@
+import MaYang.GraphPermutation
+#print axioms MaYang.GraphPermutation.permCL_apply
+#print axioms MaYang.GraphPermutation.permCL_single
+#print axioms MaYang.GraphPermutation.perm_mp
+#print axioms MaYang.GraphPermutation.pullback_ae
+#print axioms MaYang.GraphPermutation.permCoordinates_mul
+#print axioms MaYang.GraphPermutation.pullback_mul
+#print axioms MaYang.GraphPermutation.pullback_one
+#print axioms MaYang.GraphPermutation.raw_continuous
+#print axioms MaYang.GraphPermutation.raw_of_smooth
+#print axioms MaYang.GraphPermutation.raw_mem
+#print axioms MaYang.GraphPermutation.act_state
+#print axioms MaYang.GraphPermutation.act_mul
+#print axioms MaYang.GraphPermutation.act_one
+#print axioms MaYang.GraphPermutation.act_smul
+#print axioms MaYang.GraphPermutation.act_norm
+#print axioms MaYang.GraphPermutation.act_derivative
+#print axioms MaYang.GraphPermutation.act_multiplier
+#print axioms MaYang.GraphPermutation.sign_mul
+#print axioms MaYang.GraphPermutation.signedAct_mul
+#print axioms MaYang.GraphPermutation.signedAct_one
+#print axioms MaYang.GraphPermutation.signedAct_mass

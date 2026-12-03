@@ -1,0 +1,14 @@
+import MaYang.CanonicalBulkJoint
+
+#print axioms MaYang.CanonicalBulkCoupling.physicalContact_nonneg
+#print axioms MaYang.CanonicalBulkCoupling.homogeneous_affine
+#print axioms MaYang.CanonicalBulkCoupling.lower_at_reference
+#print axioms MaYang.CanonicalBulkCoupling.energy_secant
+#print axioms MaYang.CanonicalBulkCoupling.couplingSlope_nonneg
+#print axioms MaYang.CanonicalBulkCoupling.normalized_secant
+#print axioms MaYang.CanonicalBulkCoupling.normalized_coupling_lipschitz
+#print axioms MaYang.CanonicalBulkCoupling.tendsto_quadrantBulk_varying_coupling
+#print axioms MaYang.CanonicalBulkJoint.bulk_coupling_lipschitz
+#print axioms MaYang.CanonicalBulkJoint.joint_bulk_continuous
+#print axioms MaYang.CanonicalBulkJoint.boxDensities_sum
+#print axioms MaYang.CanonicalBulkJoint.compact_uniform_joint_bulk_estimate

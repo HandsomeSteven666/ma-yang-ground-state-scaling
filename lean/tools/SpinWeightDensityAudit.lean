@@ -1,0 +1,11 @@
+import MaYang.SpinWeightDensity
+#print axioms MaYang.SpinWeightDensity.mask_continuous
+#print axioms MaYang.SpinWeightDensity.mask_pointAntisym
+#print axioms MaYang.SpinWeightDensity.zero_fromSmooth
+#print axioms MaYang.SpinWeightDensity.mask_maps_core
+#print axioms MaYang.SpinWeightDensity.graph_mem_closure_weightCore
+#print axioms MaYang.SpinWeightDensity.zero_off_weight_of_spinZ
+#print axioms MaYang.SpinWeightDensity.exists_weightCore_approximation
+#print axioms MaYang.SpinWeightDensity.physical_form_continuous
+#print axioms MaYang.SpinWeightDensity.totalMass_continuous
+#print axioms MaYang.SpinWeightDensity.exists_weightCore_rayleigh_approximation

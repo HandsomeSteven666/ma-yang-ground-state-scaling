@@ -1,0 +1,14 @@
+import MaYang.CanonicalMultiboxDirichlet
+#print axioms MaYang.CanonicalMultiboxDirichlet.Approaches
+#print axioms MaYang.CanonicalMultiboxDirichlet.appendConfiguration
+#print axioms MaYang.CanonicalMultiboxDirichlet.approaches_append
+#print axioms MaYang.CanonicalMultiboxDirichlet.approaches_dirichlet
+#print axioms MaYang.CanonicalMultiboxDirichlet.approaches_vacant
+#print axioms MaYang.CanonicalMultiboxDirichlet.singletonValues
+#print axioms MaYang.CanonicalMultiboxDirichlet.singletonValues_bddBelow
+#print axioms MaYang.CanonicalMultiboxDirichlet.singletonValues_nonempty
+#print axioms MaYang.CanonicalMultiboxDirichlet.approaches_singleton
+#print axioms MaYang.CanonicalMultiboxDirichlet.original_spin_le_approaching
+#print axioms MaYang.CanonicalMultiboxDirichlet.DirichletCells
+#print axioms MaYang.CanonicalMultiboxDirichlet.DirichletCells.approaches
+#print axioms MaYang.CanonicalMultiboxDirichlet.original_spin_le_dirichlet_cells

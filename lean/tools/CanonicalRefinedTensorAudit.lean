@@ -1,0 +1,16 @@
+import MaYang.CanonicalRefinedTensor
+#print axioms MaYang.CanonicalTensorEnergy.tensor_formGraph_small_left
+#print axioms MaYang.CanonicalGeneralTwoBox.blockForm
+#print axioms MaYang.CanonicalGeneralTwoBox.blockForm_vacant
+#print axioms MaYang.CanonicalGeneralTwoBox.tensor_blockForm
+#print axioms MaYang.CanonicalGeneralTwoBox.tensor_blockForm_all
+#print axioms MaYang.CanonicalGeneralTwoBox.tensor_blockQuotient
+#print axioms MaYang.CanonicalGeneralTwoBox.original_spin_two_general_boxes
+#print axioms MaYang.CanonicalRefinedTensor.joinedAssignment
+#print axioms MaYang.CanonicalRefinedTensor.joinedAssignment_left
+#print axioms MaYang.CanonicalRefinedTensor.joinedAssignment_right
+#print axioms MaYang.CanonicalRefinedTensor.supported_in_union
+#print axioms MaYang.CanonicalRefinedTensor.pairwise_joined_intervals
+#print axioms MaYang.CanonicalRefinedTensor.tensor_refined_support
+#print axioms MaYang.CanonicalRefinedTensor.tensor_refined_swap
+#print axioms MaYang.CanonicalRefinedTensor.original_spin_refined_tensor_upper
