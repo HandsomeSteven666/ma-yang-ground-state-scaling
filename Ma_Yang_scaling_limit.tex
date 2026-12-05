@@ -60,7 +60,6 @@
 \usepackage{fancyhdr}
 \usepackage{xcolor}
 \definecolor{inkblue}{HTML}{183B59}
-\hypersetup{colorlinks=true,linkcolor=inkblue,urlcolor=inkblue}
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small Ma--Yang scaling limit}
@@ -198,8 +197,14 @@ The target is the scaling and endpoint content of the two original
 conjectures. The specific finite-particle remainder range discussed in
 {[}1, equation (6){]}, derivative-limit assertions such as {[}1,
 equation (15){]}, and the Thomas--Fermi slope calculation are not part
-of the theorem stated here. The manuscript makes no novelty or
-formal-verification claim.
+of the theorem stated here. The manuscript makes no novelty claim.
+
+\paragraph{Lean formalization.}
+The \href{https://github.com/HandsomeSteven666/ma-yang-ground-state-scaling/blob/56df134b2257999ad10404914ee6d9bbca3457cd/lean/MaYang/MainTheorem.lean}{Lean 4 development}
+proves the fixed-total-spin scaling limit, the free and fully polarized
+values, both strong-coupling endpoints, and the sharp finite-system
+attractive lower bound. It uses a variational proof and does not verify
+the spectral construction in Appendix F.
 
 \section{Proof of the scaling-limit
 theorem}\label{proof-of-the-scaling-limit-theorem}
